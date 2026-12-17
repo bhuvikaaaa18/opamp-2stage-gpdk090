@@ -1,0 +1,42 @@
+************************************************************************
+* auCdl Netlist:
+* 
+* Library Name:  opamp_2_stage
+* Top Cell Name: opamp_2_stage
+* View Name:     schematic
+* Netlisted on:  Dec 17 18:46:04 2026
+************************************************************************
+
+*.BIPOLAR
+*.RESI = 2000 
+*.RESVAL
+*.CAPVAL
+*.DIOPERI
+*.DIOAREA
+*.EQUATION
+*.SCALE METER
+*.MEGA
+.PARAM
+
+
+
+************************************************************************
+* Library Name: opamp_2_stage
+* Cell Name:    opamp_2_stage
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT opamp_2_stage ibias vdd vin vip vout vss
+*.PININFO ibias:I vdd:I vin:I vip:I vss:I vout:O
+MPM2 vout net25 vdd vdd pmos1v m=1 l=500n w=58u
+MPM1 net25 net17 vdd vdd pmos1v m=1 l=500n w=4.5u
+MPM0 net17 net17 vdd vdd pmos1v m=1 l=500n w=4.5u
+MNM4 vout ibias vss vss nmos1v m=1 l=1u w=38u
+MNM3 net20 ibias vss vss nmos1v m=1 l=1u w=6u
+MNM2 ibias ibias vss vss nmos1v m=1 l=1u w=6u
+MNM1 net25 vip net20 vss nmos1v m=1 l=500n w=1.25u
+MNM0 net17 vin net20 vss nmos1v m=1 l=500n w=1.25u
+CC0 net25 net024 1.1p $[CP]
+RR0 net024 vout 1.1K $[RP]
+.ENDS
+

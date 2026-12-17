@@ -48,7 +48,7 @@ Classic two-stage topology:
 |---|---|---|---|
 | NM0, NM1 | 1.25 µm | 500 nm | ≈ 7.7 µA each |
 | PM0, PM1 | 4.5 µm | 500 nm | ≈ 7.7 µA each |
-| PM2 | 58 µm (fingers, 30 µm/finger limit) | 500 nm | ≈ 102 µA |
+| PM2 | 58 µm (2 × 29 µm, 30 µm limit per device) | 500 nm | ≈ 102 µA |
 | NM2 | 6 µm | 1 µm | 16 µA (reference) |
 | NM3 | 6 µm | 1 µm | ≈ 15.4 µA |
 | NM4 | 38 µm (2 × 19 µm) | 1 µm | ≈ 102 µA |
@@ -57,6 +57,20 @@ Classic two-stage topology:
 | CL (testbench load) | 5 pF | | |
 | ibias | 16 µA | | |
 | VDD / VSS | 1.2 V / 0 V | | |
+
+### Netlists
+
+The [`netlists/`](netlists/) folder holds the netlists exported from Virtuoso:
+
+| File | Contents |
+|---|---|
+| [`opamp_2_stage.cdl`](netlists/opamp_2_stage.cdl) | auCdl netlist of the op-amp cell alone |
+| [`tb_ol.scs`](netlists/tb_ol.scs) | Spectre netlist of the open-loop testbench (includes the op-amp subcircuit) |
+| [`tb_fd.scs`](netlists/tb_fd.scs) | Spectre netlist of the unity-gain buffer testbench |
+| [`tb_cmrr.scs`](netlists/tb_cmrr.scs) | Spectre netlist of the CMRR / PSRR testbench |
+
+The `include` lines point to the PDK model files on the original machine; adjust the paths
+to your own gpdk090 install before running them.
 
 ---
 
@@ -232,6 +246,9 @@ Lessons learned:
 - Slew rate (≈ 10.5 V/µs) and the ICMR upper edge (≈ 1.01 V) have little margin and are the
   most likely to fail at the slow corner / low supply.
 - CMRR and PSRR values are with ideal matching; mismatch will lower them.
+- The testbenches also include a stray `gpdk180 ... section=stat` model file. It does not
+  affect the gpdk090 devices, but it must be removed (and the gpdk090 statistical models
+  used instead) before running Monte Carlo.
 
 ## Next steps
 
@@ -246,6 +263,7 @@ Lessons learned:
 ```
 .
 ├── README.md            this report
+├── netlists/            auCdl netlist of the op-amp + Spectre netlists of the 3 testbenches
 └── images/
     ├── 01–04            schematics (op-amp, tb_ol, tb_fd, tb_cmrr)
     ├── 05–10            waveforms (Bode, transient/DC, slew rate, CMRR, PSRR+, PSRR−)

@@ -1,0 +1,58 @@
+// Generated for: spectre
+// Generated on: Dec 16 21:17:27 2026
+// Design library name: opamp_2_stage
+// Design cell name: opamp_2_stage_tb_cmrr
+// Design view name: schematic
+simulator lang=spectre
+global 0
+parameters cm=1 psn=0 psp=0
+include "/home/buet/cadence/gpdk090_v4.6/libs.oa22/gpdk090/../../models/spectre/gpdk090.scs" section=NN
+include "/home/buet/cadence/gpdk180/models/spectre/gpdk.scs" section=stat
+
+// Library name: opamp_2_stage
+// Cell name: opamp_2_stage
+// View name: schematic
+subckt opamp_2_stage ibias vdd vin vip vout vss
+    PM2 (vout net25 vdd vdd) gpdk090_pmos1v w=(29u) l=500n as=8.12p \
+        ad=4.64p ps=58.56u pd=29.32u m=(1)*(2) simM=(1)*(2)
+    PM1 (net25 net17 vdd vdd) gpdk090_pmos1v w=(4.5u) l=500n as=1.26p \
+        ad=1.26p ps=9.56u pd=9.56u m=(1)*(1) simM=(1)*(1)
+    PM0 (net17 net17 vdd vdd) gpdk090_pmos1v w=(4.5u) l=500n as=1.26p \
+        ad=1.26p ps=9.56u pd=9.56u m=(1)*(1) simM=(1)*(1)
+    NM4 (vout ibias vss vss) gpdk090_nmos1v w=(19u) l=1u as=5.32p ad=3.04p \
+        ps=38.56u pd=19.32u m=(1)*(2) simM=(1)*(2)
+    NM3 (net20 ibias vss vss) gpdk090_nmos1v w=(6u) l=1u as=1.68p ad=1.68p \
+        ps=12.56u pd=12.56u m=(1)*(1) simM=(1)*(1)
+    NM2 (ibias ibias vss vss) gpdk090_nmos1v w=(6u) l=1u as=1.68p ad=1.68p \
+        ps=12.56u pd=12.56u m=(1)*(1) simM=(1)*(1)
+    NM1 (net25 vip net20 vss) gpdk090_nmos1v w=(1.25u) l=500n as=350f \
+        ad=350f ps=3.06u pd=3.06u m=(1)*(1) simM=(1)*(1)
+    NM0 (net17 vin net20 vss) gpdk090_nmos1v w=(1.25u) l=500n as=350f \
+        ad=350f ps=3.06u pd=3.06u m=(1)*(1) simM=(1)*(1)
+    C0 (net25 net024) capacitor c=1.1p
+    R0 (net024 vout) resistor r=1.1K
+ends opamp_2_stage
+// End of subcircuit definition.
+
+// Library name: opamp_2_stage
+// Cell name: opamp_2_stage_tb_cmrr
+// View name: schematic
+I0 (ibias vdd net3 vip vout vss) opamp_2_stage
+C0 (vout 0) capacitor c=5p
+I6 (vdd ibias) isource dc=16u type=dc
+V3 (net3 vout) vsource dc=0 mag=cm type=dc
+V2 (vip 0) vsource dc=800.0m mag=cm type=dc
+V1 (vss 0) vsource dc=0 mag=psn type=dc
+V0 (vdd 0) vsource dc=1.2 mag=psp type=dc
+simulatorOptions options reltol=1e-3 vabstol=1e-6 iabstol=1e-12 temp=27 \
+    tnom=27 scalem=1.0 scale=1.0 gmin=1e-12 rforce=1 maxnotes=5 maxwarns=5 \
+    digits=5 cols=80 pivrel=1e-3 sensfile="../psf/sens.output" \
+    checklimitdest=psf 
+ac ac start=1 stop=1G dec=20 annotate=status 
+modelParameter info what=models where=rawfile
+element info what=inst where=rawfile
+outputParameter info what=output where=rawfile
+designParamVals info what=parameters where=rawfile
+primitives info what=primitives where=rawfile
+subckts info what=subckts  where=rawfile
+saveOptions options save=allpub
