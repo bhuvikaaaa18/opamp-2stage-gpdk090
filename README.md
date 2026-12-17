@@ -252,6 +252,7 @@ Lessons learned:
 
 ## Next steps
 
+- [ ] Remove the stray `gpdk180` model include from all three testbenches and make VDD a design variable.
 - [ ] PVT corners on all three testbenches: process NN/SS/FF/SF/FS × temperature −40/27/125 °C × VDD 1.08/1.2/1.32 V.
 - [ ] Monte Carlo (mismatch, ~100–200 runs) on tb_ol (input offset = `VDC("/vout") - VCM`) and tb_cmrr (CMRR, PSRR).
 - [ ] Layout, DRC/LVS and post-layout simulation.
