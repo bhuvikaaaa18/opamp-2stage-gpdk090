@@ -412,7 +412,7 @@ Same 45 corners, three tests (AC source on the inputs, on vdd, on vss).
 
 | Spec | Requirement | Worst corner | Worst value | Best value | Result |
 |---|---|---|---|---|---|
-| CMRR | ≥ 70 dB | SS, 1.32 V, 125 °C | 73.19 dB | 78.38 dB | ✅ all 45 |
+| CMRR | ≥ 70 dB | SS, 1.2 V, 125 °C | 73.19 dB | 78.38 dB | ✅ all 45 |
 | PSRR+ | ≥ 60 dB | SS, 1.08 V, 125 °C | 65.17 dB | 73.19 dB | ✅ all 45 |
 | PSRR− | ≥ 60 dB | SS, 1.08 V, 125 °C | 80.15 dB | 131.9 dB* | ✅ all 45 |
 
@@ -421,7 +421,7 @@ Same 45 corners, three tests (AC source on the inputs, on vdd, on vss).
 - All three pass in every corner.
 - PSRR+ has the least margin (5 dB at worst). It is lowest at **VDD = 1.08 V** in every process
   and in all SF corners; 21 of 45 corners are below 70 dB, though all are above the 60 dB spec.
-- CMRR and PSRR− drop by ~4–20 dB at 125 °C in the slow-NMOS corners (SS, SF), where ro of the
+- At 125 °C in the slow-NMOS corners (SS, SF), CMRR drops by ~4–5 dB and PSRR− by ~15–30 dB, as ro of the
   tail/mirror NMOS falls.
 - \* PSRR− values above ~110 dB (e.g. 131.9 dB at NN, 1.32 V, 27 °C) are where two coupling
   paths cancel at 10 Hz; they are numerical nulls, not a real improvement. With ideal matching
