@@ -4,7 +4,7 @@
 * Library Name:  opamp_2_stage
 * Top Cell Name: opamp_2_stage
 * View Name:     schematic
-* Netlisted on:  Dec 17 18:46:04 2026
+* Netlisted on:  Dec 18 06:57:04 2026
 ************************************************************************
 
 *.BIPOLAR
@@ -36,7 +36,7 @@ MNM3 net20 ibias vss vss nmos1v m=1 l=1u w=6u
 MNM2 ibias ibias vss vss nmos1v m=1 l=1u w=6u
 MNM1 net25 vip net20 vss nmos1v m=1 l=500n w=1.25u
 MNM0 net17 vin net20 vss nmos1v m=1 l=500n w=1.25u
-CC0 net25 net024 1.1p $[CP]
-RR0 net024 vout 1.1K $[RP]
+CC1 net25 net024 540.563e-12 $[mimcap] m=2
+RR2 net024 vout vss $[ressnpoly] r=1.1K w=500n l=55u
 .ENDS
 

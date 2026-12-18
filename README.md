@@ -64,10 +64,14 @@ The [`netlists/`](netlists/) folder holds the netlists exported from Virtuoso:
 
 | File | Contents |
 |---|---|
-| [`opamp_2_stage.cdl`](netlists/opamp_2_stage.cdl) | auCdl netlist of the op-amp cell alone |
+| [`opamp_2_stage.cdl`](netlists/opamp_2_stage.cdl) | auCdl netlist of the op-amp with the PDK capacitor and resistor. The `mimcap` value is its **area** in m² (540.6 µm² per unit, two units ≈ 1.1 pF), not farads |
 | [`tb_ol.scs`](netlists/tb_ol.scs) | Spectre netlist of the open-loop testbench (includes the op-amp subcircuit) |
 | [`tb_fd.scs`](netlists/tb_fd.scs) | Spectre netlist of the unity-gain buffer testbench |
 | [`tb_cmrr.scs`](netlists/tb_cmrr.scs) | Spectre netlist of the CMRR / PSRR testbench |
+| [`tb_ol_post.scs`](netlists/tb_ol_post.scs) | Post-layout open-loop netlist: the extracted op-amp with 363 parasitic capacitors and 269 parasitic resistors. tb_fd and tb_cmrr used the identical extracted op-amp |
+
+`tb_ol.scs`, `tb_fd.scs` and `tb_cmrr.scs` are the pre-layout versions with ideal Cc and Rz.
+The layout is in [`layout/opamp_2_stage.gds`](layout/opamp_2_stage.gds).
 
 The `include` lines point to the PDK model files on the original machine; adjust the paths
 to your own gpdk090 install before running them.
@@ -607,11 +611,13 @@ Conditions: typical corner, 27 °C, VDD = 1.2 V, VCM = 0.8 V.
 | PSRR− (low frequency) | ≥ 60 dB | 110.20 dB | **109.7 dB** | ✅ |
 
 - DC behaviour (gain, CMRR, PSRR) is practically unchanged.
-- GBW falls 6.7 %, most likely from added capacitance at the compensation node. The 10–90 % edge
-  rate follows GBW (see [section 7.2](#7-pvt-corners)) and ends just under 10 V/µs.
+- GBW falls 6.7 %. Extraction adds about **98 fF directly across Cc** (`net25`–`net024`), roughly 9 %
+  on top of 1.1 pF, and GBW ∝ 1/Cc. Most of it probably comes from the large capacitor plates, and
+  part may already be in the `mimcap` model. A slightly smaller capacitor would compensate.
+- The 10–90 % edge rate follows GBW (see [section 7.2](#7-pvt-corners)) and ends just under 10 V/µs.
 - The pre-layout column uses the ideal Cc and Rz, so the difference also includes the change to
   the PDK `mimcap` and `ressnpoly` devices, not only the wiring.
-- The currents in the tb_ol capture appear to be per finger: PM2 10.47 µA × 10 ≈ 104.7 µA
+- The currents in the tb_ol capture are per finger (the extracted netlist lists each finger as a device): PM2 10.47 µA × 10 ≈ 104.7 µA
   (pre-layout 104.5 µA).
 - Corners and Monte Carlo were not repeated on the extracted view.
 
@@ -637,7 +643,7 @@ Values: [`results/post_layout/post_layout_nominal.csv`](results/post_layout/post
   GBW falls; the true slew rate stays ≥ 11.2 V/µs.
 - Fix for the first three: a larger input pair (and mirror), e.g. 4× the area, which also
   raises gm1 and GBW.
-- The netlists in `netlists/` still have the ideal Cc and Rz and unsplit transistors. They were exported before the stray gpdk180 `stat` include was
+- The three pre-layout testbench netlists were exported before the stray gpdk180 `stat` include was
   removed; it did not affect the gpdk090 devices.
 
 ## Next steps
@@ -655,7 +661,8 @@ Values: [`results/post_layout/post_layout_nominal.csv`](results/post_layout/post
 ```
 .
 ├── README.md            this report
-├── netlists/            auCdl netlist of the op-amp + Spectre netlists of the 3 testbenches
+├── netlists/            auCdl netlist of the op-amp, Spectre netlists of the 3 testbenches, post-layout netlist
+├── layout/              op-amp layout (GDSII)
 ├── results/pvt/         ADE XL corner exports (CSV)
 ├── results/mc/          ADE XL Monte Carlo summaries (CSV)
 ├── results/post_layout/ pre- vs post-layout values (CSV)

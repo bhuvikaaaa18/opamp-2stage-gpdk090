@@ -1,0 +1,792 @@
+// Generated for: spectre
+// Generated on: Dec 18 06:42:15 2026
+// Design library name: opamp_2_stage
+// Design cell name: opamp_2_stage_tb_ol
+// Design view name: config
+simulator lang=spectre
+global 0
+parameters vdd=1.2 vcm=0.8
+include "/home/buet/cadence/gpdk090_v4.6/libs.oa22/gpdk090/../../models/spectre/gpdk090.scs" section=NN
+
+// Library name: gpdk090
+// Cell name: ressnpoly
+// View name: schematic
+// Inherited view list: spectre cmos_sch cmos.sch schematic veriloga ahdl
+subckt ressnpoly_pcell_0 B MINUS PLUS
+parameters segL=8u segW=1.5u
+    R0 (PLUS MINUS B) gpdk090_ressnpoly l=segL w=segW
+ends ressnpoly_pcell_0
+// End of subcircuit definition.
+
+// Library name: opamp_2_stage
+// Cell name: opamp_2_stage
+// View name: av_extracted
+// Inherited view list: spectre cmos_sch cmos.sch schematic veriloga ahdl
+subckt opamp_2_stage ibias vdd vin vip vout vss
+    c3 (\11\:vdd \25\:net25) capacitor c=1.179e-16
+    c4 (\11\:net25 \19\:vdd) capacitor c=2.247e-17
+    c5 (\6\:ibias \18\:vss) capacitor c=5.893e-16
+    c6 (\27\:vout \25\:net25) capacitor c=1.354e-16
+    c7 (\7\:net024 \18\:vss) capacitor c=1.463e-14
+    c8 (\4\:vin \18\:vss) capacitor c=1.037e-16
+    c9 (vdd \18\:vss) capacitor c=9.133e-15
+    c10 (\8\:vdd \25\:net25) capacitor c=1.06e-17
+    c11 (\11\:vdd \24\:net25) capacitor c=1.06e-17
+    c12 (\7\:ibias \18\:vss) capacitor c=2.985e-16
+    c13 (\2\:vin \18\:vss) capacitor c=1.313e-16
+    c14 (\27\:vout \24\:net25) capacitor c=1.354e-16
+    c15 (\8\:vdd \24\:net25) capacitor c=1.179e-16
+    c16 (\8\:ibias \18\:vss) capacitor c=2.986e-16
+    c17 (\24\:vout \24\:net25) capacitor c=1.479e-17
+    c18 (\29\:ibias \18\:vss) capacitor c=2.135e-16
+    c19 (ibias \18\:vss) capacitor c=6.85e-16
+    c20 (\27\:vout \23\:net25) capacitor c=1.479e-17
+    c21 (\8\:vdd \23\:net25) capacitor c=1.179e-16
+    c22 (\9\:ibias \18\:vss) capacitor c=2.985e-16
+    c23 (\28\:ibias \18\:vss) capacitor c=2.03e-16
+    c24 (vin \18\:vss) capacitor c=3.106e-16
+    c25 (\24\:vout \23\:net25) capacitor c=1.354e-16
+    c26 (\10\:vout \15\:net25) capacitor c=1.244e-17
+    c27 (\4\:net024 \2\:avC11) capacitor c=1.253e-16
+    c28 (\5\:vdd \23\:net25) capacitor c=1.06e-17
+    c29 (\10\:ibias \18\:vss) capacitor c=2.986e-16
+    c30 (\8\:vdd \22\:net25) capacitor c=1.06e-17
+    c31 (\4\:vip \18\:vss) capacitor c=9.297e-17
+    c32 (vip \18\:vss) capacitor c=3.161e-16
+    c33 (\24\:vout \22\:net25) capacitor c=1.354e-16
+    c34 (\11\:ibias \18\:vss) capacitor c=2.985e-16
+    c35 (\4\:avC13 \2\:avC12) capacitor c=1.282e-16
+    c36 (\5\:vdd \22\:net25) capacitor c=1.179e-16
+    c37 (\12\:vout \18\:vss) capacitor c=3.986e-17
+    c38 (\15\:ibias \18\:vss) capacitor c=3.693e-15
+    c39 (vout \18\:vss) capacitor c=2.372e-15
+    c40 (\4\:avC11 \2\:avC10) capacitor c=1.282e-16
+    c41 (\21\:vout \22\:net25) capacitor c=1.524e-17
+    c42 (\24\:vout \21\:net25) capacitor c=1.542e-17
+    c43 (\12\:ibias \18\:vss) capacitor c=2.986e-16
+    c44 (\14\:vdd \18\:vss) capacitor c=5.654e-17
+    c45 (\2\:vip \18\:vss) capacitor c=1.22e-16
+    c46 (\10\:vout \16\:net25) capacitor c=1.25e-17
+    c47 (\5\:vdd \21\:net25) capacitor c=1.186e-16
+    c48 (\21\:vout \21\:net25) capacitor c=1.379e-16
+    c49 (\13\:ibias \18\:vss) capacitor c=2.994e-16
+    c50 (\27\:ibias \18\:vss) capacitor c=1.975e-16
+    c51 (\1\:vdd \21\:net25) capacitor c=1.396e-17
+    c52 (\4\:avC12 \2\:vout) capacitor c=1.253e-16
+    c53 (\5\:vdd \11\:net25) capacitor c=1.199e-17
+    c54 (\14\:ibias \18\:vss) capacitor c=4.084e-15
+    c55 (\21\:vout \11\:net25) capacitor c=1.372e-16
+    c56 (\11\:vdd \18\:vss) capacitor c=5.654e-17
+    c57 (\26\:ibias \18\:vss) capacitor c=1.794e-16
+    c58 (\12\:vout \19\:vdd) capacitor c=1.07e-16
+    c59 (\1\:vdd \11\:net25) capacitor c=1.522e-16
+    c60 (\16\:ibias \18\:vss) capacitor c=1.256e-15
+    c61 (\25\:ibias \18\:vss) capacitor c=1.785e-16
+    c62 (\17\:ibias \18\:vss) capacitor c=1.013e-15
+    c63 (\8\:vdd \18\:vss) capacitor c=5.654e-17
+    c64 (\24\:ibias \18\:vss) capacitor c=1.785e-16
+    c65 (\18\:ibias \18\:vss) capacitor c=4.484e-16
+    c66 (\57\:net25 \18\:vss) capacitor c=1.167e-15
+    c67 (\23\:ibias \18\:vss) capacitor c=1.785e-16
+    c68 (\11\:vout \17\:net25) capacitor c=1.244e-17
+    c69 (\5\:vdd \18\:vss) capacitor c=5.651e-17
+    c70 (\22\:ibias \18\:vss) capacitor c=1.785e-16
+    c71 (\6\:vout \18\:vss) capacitor c=1.946e-15
+    c72 (\21\:vout \18\:vss) capacitor c=2.788e-17
+    c73 (\21\:ibias \18\:vss) capacitor c=1.785e-16
+    c74 (\7\:vout \18\:vss) capacitor c=1.321e-15
+    c75 (\4\:net17 \18\:vss) capacitor c=1.21e-15
+    c76 (\1\:vdd \18\:vss) capacitor c=5.854e-17
+    c77 (\20\:ibias \18\:vss) capacitor c=1.785e-16
+    c78 (\11\:vout \18\:net25) capacitor c=1.25e-17
+    c79 (\8\:vout \18\:vss) capacitor c=1.703e-16
+    c80 (\19\:ibias \18\:vss) capacitor c=1.794e-16
+    c81 (\9\:vout \18\:vss) capacitor c=1.871e-16
+    c82 (\3\:vin \18\:vss) capacitor c=4.323e-16
+    c83 (\5\:ibias \18\:vss) capacitor c=2.197e-16
+    c84 (\4\:net024 \18\:vss) capacitor c=6.725e-16
+    c85 (\10\:vout \18\:vss) capacitor c=1.871e-16
+    c86 (\10\:net17 \18\:vss) capacitor c=3.728e-16
+    c87 (\2\:avC13 \18\:vss) capacitor c=6.724e-16
+    c88 (\11\:vout \18\:vss) capacitor c=3.135e-16
+    c89 (\11\:net17 \18\:vss) capacitor c=2.911e-16
+    c90 (\4\:ibias \18\:vss) capacitor c=4.211e-16
+    c91 (\2\:avC11 \18\:vss) capacitor c=5.68e-16
+    c92 (\12\:vout \14\:vdd) capacitor c=9.74e-17
+    c93 (\12\:net17 \18\:vss) capacitor c=2.58e-16
+    c94 (\1\:vin \18\:vss) capacitor c=4.783e-16
+    c95 (\4\:avC13 \18\:vss) capacitor c=5.679e-16
+    c96 (\15\:vout \18\:vss) capacitor c=8.894e-16
+    c97 (\5\:net17 \18\:vss) capacitor c=4.399e-16
+    c98 (\4\:avC11 \18\:vss) capacitor c=5.624e-16
+    c99 (\16\:vout \18\:vss) capacitor c=6.109e-16
+    c100 (\4\:net20 \18\:vss) capacitor c=2.88e-16
+    c101 (\14\:vdd \30\:vout) capacitor c=9.74e-17
+    c102 (\1\:vip \18\:vss) capacitor c=8.775e-16
+    c103 (\2\:avC12 \18\:vss) capacitor c=5.623e-16
+    c104 (\5\:net20 \18\:vss) capacitor c=1.028e-15
+    c105 (\3\:net25 \18\:vss) capacitor c=1.718e-15
+    c106 (\2\:avC10 \18\:vss) capacitor c=5.68e-16
+    c107 (\2\:net25 \3\:vip) capacitor c=2.993e-17
+    c108 (\6\:net20 \18\:vss) capacitor c=4.47e-16
+    c109 (\4\:avC12 \18\:vss) capacitor c=5.679e-16
+    c110 (\30\:vout \11\:vdd) capacitor c=9.74e-17
+    c111 (\4\:avC10 \18\:vss) capacitor c=6.725e-16
+    c112 (\2\:vout \18\:vss) capacitor c=6.724e-16
+    c113 (\11\:vdd \27\:vout) capacitor c=9.74e-17
+    c114 (\3\:avC13 \18\:vss) capacitor c=8.213e-17
+    c115 (\15\:net17 \18\:vss) capacitor c=5.618e-17
+    c116 (\15\:net17 \31\:vdd) capacitor c=2.237e-17
+    c117 (\12\:vout \19\:net25) capacitor c=2.988e-17
+    c118 (\3\:avC11 \18\:vss) capacitor c=8.194e-17
+    c119 (\14\:net17 \18\:vss) capacitor c=4.501e-17
+    c120 (\14\:net17 \31\:vdd) capacitor c=2.24e-17
+    c121 (\36\:vout \18\:vss) capacitor c=5.913e-16
+    c122 (\3\:vip \18\:vss) capacitor c=8.106e-16
+    c123 (\12\:vout \20\:net25) capacitor c=3.087e-17
+    c124 (\4\:net20 \4\:vip) capacitor c=1.255e-17
+    c125 (\27\:vout \8\:vdd) capacitor c=9.74e-17
+    c126 (\13\:net17 \18\:vss) capacitor c=4.263e-17
+    c127 (\4\:net25 \18\:vss) capacitor c=1.868e-15
+    c128 (\13\:net17 \28\:vdd) capacitor c=2.24e-17
+    c129 (\9\:net17 \18\:vss) capacitor c=5.882e-17
+    c130 (\30\:vout \17\:net25) capacitor c=1.745e-17
+    c131 (\9\:net17 \28\:vdd) capacitor c=2.237e-17
+    c132 (\3\:avC12 \18\:vss) capacitor c=8.213e-17
+    c133 (\29\:net25 \18\:vss) capacitor c=1.187e-16
+    c134 (\8\:vdd \24\:vout) capacitor c=9.74e-17
+    c135 (\8\:vout \12\:net25) capacitor c=2.267e-17
+    c136 (\30\:vout \18\:net25) capacitor c=1.745e-17
+    c137 (\3\:avC10 \18\:vss) capacitor c=9.762e-17
+    c138 (\28\:net25 \18\:vss) capacitor c=9.324e-17
+    c139 (\29\:net25 \19\:vdd) capacitor c=2.071e-16
+    c140 (\12\:net25 \18\:vss) capacitor c=1.993e-16
+    c141 (\27\:net25 \18\:vss) capacitor c=9.323e-17
+    c142 (\28\:net25 \19\:vdd) capacitor c=3.489e-17
+    c143 (\27\:vout \15\:net25) capacitor c=1.745e-17
+    c144 (\13\:net25 \18\:vss) capacitor c=1.15e-16
+    c145 (\4\:net20 \2\:vip) capacitor c=6.084e-18
+    c146 (\24\:vout \5\:vdd) capacitor c=9.74e-17
+    c147 (\2\:net25 \18\:vss) capacitor c=1.158e-15
+    c148 (\26\:net25 \18\:vss) capacitor c=9.323e-17
+    c149 (\27\:net25 \19\:vdd) capacitor c=1.725e-17
+    c150 (\14\:net25 \18\:vss) capacitor c=1.149e-16
+    c151 (\27\:vout \16\:net25) capacitor c=1.745e-17
+    c152 (\3\:net024 \18\:vss) capacitor c=4.289e-16
+    c153 (\25\:net25 \18\:vss) capacitor c=9.323e-17
+    c154 (\26\:net25 \19\:vdd) capacitor c=1.725e-17
+    c155 (\12\:vout \29\:net25) capacitor c=1.38e-16
+    c156 (\15\:net25 \18\:vss) capacitor c=1.15e-16
+    c157 (\14\:vdd \29\:net25) capacitor c=1.369e-17
+    c158 (\24\:net25 \18\:vss) capacitor c=9.323e-17
+    c159 (\5\:vdd \21\:vout) capacitor c=9.74e-17
+    c160 (\24\:vout \13\:net25) capacitor c=1.745e-17
+    c161 (\25\:net25 \19\:vdd) capacitor c=1.725e-17
+    c162 (\12\:vout \28\:net25) capacitor c=1.354e-16
+    c163 (\16\:net25 \18\:vss) capacitor c=1.149e-16
+    c164 (\9\:vout \13\:net25) capacitor c=1.244e-17
+    c165 (\57\:net25 \7\:net024) capacitor c=4.889e-14
+    c166 (\14\:vdd \28\:net25) capacitor c=1.179e-16
+    c167 (\23\:net25 \18\:vss) capacitor c=9.323e-17
+    c168 (\30\:vout \28\:net25) capacitor c=1.479e-17
+    c169 (\24\:net25 \19\:vdd) capacitor c=1.725e-17
+    c170 (\24\:vout \14\:net25) capacitor c=1.745e-17
+    c171 (\17\:net25 \18\:vss) capacitor c=1.15e-16
+    c172 (\12\:vout \27\:net25) capacitor c=1.479e-17
+    c173 (\22\:net25 \18\:vss) capacitor c=9.323e-17
+    c174 (\14\:vdd \27\:net25) capacitor c=1.179e-16
+    c175 (\23\:net25 \19\:vdd) capacitor c=1.725e-17
+    c176 (\30\:vout \27\:net25) capacitor c=1.354e-16
+    c177 (\18\:net25 \18\:vss) capacitor c=1.149e-16
+    c178 (\21\:vout \1\:vdd) capacitor c=9.74e-17
+    c179 (\41\:net25 \18\:vss) capacitor c=1.283e-15
+    c180 (\19\:vdd \18\:vss) capacitor c=7.366e-17
+    c181 (\11\:vdd \27\:net25) capacitor c=1.06e-17
+    c182 (\21\:net25 \18\:vss) capacitor c=9.364e-17
+    c183 (\14\:vdd \26\:net25) capacitor c=1.06e-17
+    c184 (\22\:net25 \19\:vdd) capacitor c=1.725e-17
+    c185 (\19\:net25 \18\:vss) capacitor c=1.15e-16
+    c186 (\9\:vout \14\:net25) capacitor c=1.25e-17
+    c187 (\30\:vout \26\:net25) capacitor c=1.354e-16
+    c188 (\11\:net25 \18\:vss) capacitor c=1.264e-16
+    c189 (\11\:vdd \26\:net25) capacitor c=1.179e-16
+    c190 (\21\:vout \12\:net25) capacitor c=2.843e-17
+    c191 (\21\:net25 \19\:vdd) capacitor c=1.738e-17
+    c192 (\27\:vout \26\:net25) capacitor c=1.479e-17
+    c193 (\20\:net25 \18\:vss) capacitor c=5.146e-16
+    c194 (\30\:vout \25\:net25) capacitor c=1.479e-17
+    c195 (\30\:ibias \18\:vss) capacitor c=2.095e-16
+    c196 (\8\:vss \9\:ibias) capacitor c=3.969e-17
+    c197 (\7\:net17 \17\:net20) capacitor c=1.226e-17
+    c198 (\14\:net20 \18\:vss) capacitor c=4.154e-16
+    c199 (\7\:net17 \3\:vin) capacitor c=1.198e-16
+    c200 (\17\:net20 \2\:vin) capacitor c=2.546e-17
+    c201 (avC12 \18\:vss) capacitor c=8.201e-17
+    c202 (\27\:vss \14\:net20) capacitor c=2.943e-17
+    c203 (\33\:vss \30\:ibias) capacitor c=9.809e-17
+    c204 (\41\:vout \18\:vss) capacitor c=2.208e-16
+    c205 (\18\:vout \14\:vss) capacitor c=3.282e-17
+    c206 (\21\:vss \2\:vip) capacitor c=6.884e-18
+    c207 (\2\:net17 \32\:vdd) capacitor c=4.241e-17
+    c208 (\38\:vout \24\:ibias) capacitor c=8.417e-17
+    c209 (\2\:net20 \18\:vss) capacitor c=6.268e-17
+    c210 (\34\:vout \5\:vss) capacitor c=3.282e-17
+    c211 (\11\:vss \23\:ibias) capacitor c=9.865e-17
+    c212 (\3\:avC11 avC10) capacitor c=1.321e-17
+    c213 (\14\:net20 \16\:ibias) capacitor c=1.782e-16
+    c214 (\27\:vdd \18\:vss) capacitor c=2.212e-16
+    c215 (\41\:vout \22\:ibias) capacitor c=8.417e-17
+    c216 (\2\:vss \5\:ibias) capacitor c=1.508e-16
+    c217 (\5\:vss \6\:ibias) capacitor c=3.962e-17
+    c218 (\17\:net20 \18\:vss) capacitor c=6.288e-17
+    c219 (\6\:net25 \9\:net17) capacitor c=5.36e-17
+    c220 (\33\:vss \2\:ibias) capacitor c=3.068e-17
+    c221 (avC11 \18\:vss) capacitor c=8.322e-17
+    c222 (\7\:net17 \1\:vip) capacitor c=1.542e-17
+    c223 (\14\:vss \25\:ibias) capacitor c=9.865e-17
+    c224 (\4\:vout \18\:vss) capacitor c=8.265e-16
+    c225 (net25 \18\:vss) capacitor c=5.209e-16
+    c226 (net024 avC11) capacitor c=1.451e-17
+    c227 (\34\:vout \21\:ibias) capacitor c=8.417e-17
+    c228 (\2\:net20 \2\:vip) capacitor c=2.8e-17
+    c229 (\24\:vdd \9\:net17) capacitor c=6.505e-17
+    c230 (\7\:net17 \18\:vss) capacitor c=8.751e-16
+    c231 (\14\:vss \12\:ibias) capacitor c=3.962e-17
+    c232 (\5\:vss \20\:ibias) capacitor c=9.865e-17
+    c233 (\27\:vdd \6\:net25) capacitor c=4.241e-17
+    c234 (\30\:vss \6\:net20) capacitor c=2.056e-17
+    c235 (\2\:net20 \21\:vss) capacitor c=7.583e-17
+    c236 (\27\:vdd \9\:net17) capacitor c=8.597e-18
+    c237 (avC10 \18\:vss) capacitor c=8.22e-17
+    c238 (\9\:net25 \2\:vip) capacitor c=3.88e-17
+    c239 (\17\:vss \27\:ibias) capacitor c=1.745e-16
+    c240 (\8\:net20 \4\:vin) capacitor c=2.186e-17
+    c241 (\11\:vss \11\:ibias) capacitor c=3.969e-17
+    c242 (\32\:vdd \14\:net17) capacitor c=7.875e-17
+    c243 (\11\:net20 \9\:net25) capacitor c=1.226e-17
+    c244 (\18\:vout \26\:ibias) capacitor c=8.417e-17
+    c245 (net024 \18\:vss) capacitor c=3.044e-16
+    c246 (\32\:vdd \18\:vss) capacitor c=2.216e-16
+    c247 (\9\:net25 \2\:net20) capacitor c=1.226e-17
+    c248 (\27\:vdd \10\:net17) capacitor c=1.235e-17
+    c249 (\8\:vss \22\:ibias) capacitor c=9.865e-17
+    c250 (\4\:vout \2\:vss) capacitor c=3.282e-17
+    c251 (\14\:vss \38\:vout) capacitor c=3.282e-17
+    c252 (\4\:vout \19\:ibias) capacitor c=8.417e-17
+    c253 (\30\:vss \4\:vin) capacitor c=6.761e-18
+    c254 (\11\:vss \41\:vout) capacitor c=3.282e-17
+    c255 (\14\:net20 \15\:ibias) capacitor c=8.695e-17
+    c256 (\7\:net17 \1\:vin) capacitor c=2.369e-17
+    c257 (\5\:net024 \18\:vss) capacitor c=1.465e-14
+    c258 (\17\:vss \18\:vout) capacitor c=3.697e-17
+    c259 (\37\:vdd \14\:net17) capacitor c=6.893e-18
+    c260 (\2\:net20 \4\:vip) capacitor c=2.697e-18
+    c261 (\8\:vss \8\:ibias) capacitor c=3.962e-17
+    c262 (\2\:ibias \35\:vss) capacitor c=2.943e-17
+    c263 (\8\:vss \34\:vout) capacitor c=3.282e-17
+    c264 (\9\:net25 \4\:vip) capacitor c=2.537e-17
+    c265 (\34\:vout \18\:vss) capacitor c=6.57e-16
+    c266 (\9\:net25 \3\:vip) capacitor c=1.61e-16
+    c267 (\38\:vout \25\:ibias) capacitor c=8.417e-17
+    c268 (\7\:net17 \4\:vin) capacitor c=2.485e-17
+    c269 (\11\:vss \24\:ibias) capacitor c=9.865e-17
+    c270 (\5\:vss \7\:ibias) capacitor c=3.969e-17
+    c271 (\17\:net20 \4\:vin) capacitor c=3.121e-18
+    c272 (\35\:vss \29\:ibias) capacitor c=1.195e-16
+    c273 (\6\:net25 \18\:vss) capacitor c=5.338e-17
+    c274 (\41\:vout \23\:ibias) capacitor c=8.417e-17
+    c275 (\14\:net20 \24\:vss) capacitor c=2.612e-17
+    c276 (\24\:vss \15\:ibias) capacitor c=2.46e-16
+    c277 (\17\:vss \14\:ibias) capacitor c=9.712e-17
+    c278 (\8\:net20 \18\:vss) capacitor c=7.678e-17
+    c279 (\14\:net20 \28\:ibias) capacitor c=8.286e-17
+    c280 (\32\:vdd \11\:net17) capacitor c=1.253e-17
+    c281 (\1\:vout \18\:vss) capacitor c=2.081e-16
+    c282 (\2\:vss \6\:ibias) capacitor c=4.201e-17
+    c283 (\34\:vout \20\:ibias) capacitor c=8.417e-17
+    c284 (\14\:vss \26\:ibias) capacitor c=9.865e-17
+    c285 (\37\:vdd \18\:vss) capacitor c=1.768e-16
+    c286 (\24\:vdd \13\:net17) capacitor c=6.893e-18
+    c287 (\8\:net20 \2\:vin) capacitor c=2.697e-18
+    c288 (\11\:net20 \2\:vip) capacitor c=3.121e-18
+    c289 (\27\:vss \28\:ibias) capacitor c=1.192e-16
+    c290 (\37\:vdd \2\:net17) capacitor c=3.899e-17
+    c291 (\5\:vss \19\:ibias) capacitor c=9.865e-17
+    c292 (\14\:vss \13\:ibias) capacitor c=3.969e-17
+    c293 (\6\:net25 \13\:net17) capacitor c=4.944e-17
+    c294 (\9\:net25 \18\:vss) capacitor c=2.652e-16
+    c295 (\18\:vout \18\:vss) capacitor c=2.533e-16
+    c296 (\3\:avC13 avC12) capacitor c=1.321e-17
+    c297 (\30\:vss \8\:net20) capacitor c=1.098e-16
+    c298 (\27\:vdd \13\:net17) capacitor c=7.875e-17
+    c299 (\2\:ibias \18\:vss) capacitor c=3.322e-16
+    c300 (\4\:net20 \9\:net25) capacitor c=5.621e-18
+    c301 (\11\:net20 \18\:vss) capacitor c=2.348e-17
+    c302 (\32\:vdd \15\:net17) capacitor c=8.597e-18
+    c303 (avC13 \18\:vss) capacitor c=9.769e-17
+    c304 (\6\:net25 \10\:net17) capacitor c=5.061e-17
+    c305 (\38\:vout \18\:vss) capacitor c=1.344e-16
+    c306 (\5\:vss \4\:vout) capacitor c=3.282e-17
+    c307 (\4\:vout \5\:ibias) capacitor c=8.5e-17
+    c308 (\11\:vss \10\:ibias) capacitor c=3.962e-17
+    c309 (\6\:net25 \24\:vdd) capacitor c=3.899e-17
+    c310 (\41\:net25 \5\:net024) capacitor c=4.905e-14
+    c311 (\8\:net20 \7\:net17) capacitor c=1.226e-17
+    c312 (\8\:vss \21\:ibias) capacitor c=9.865e-17
+    c313 (\18\:vout \27\:ibias) capacitor c=8.5e-17
+    c314 (\24\:vdd \18\:vss) capacitor c=1.765e-16
+    c315 (\7\:net17 \2\:vin) capacitor c=3.776e-17
+    c316 (\3\:avC12 \1\:vout) capacitor c=1.265e-17
+    c317 (\38\:vout \11\:vss) capacitor c=3.282e-17
+    c318 (\2\:net17 \18\:vss) capacitor c=5.854e-17
+    c319 (\37\:vdd \15\:net17) capacitor c=6.505e-17
+    c320 (\41\:vout \8\:vss) capacitor c=3.282e-17
+    c321 (\11\:net20 \4\:vip) capacitor c=2.518e-17
+    c322 (\27\:vout \18\:vss) capacitor c=8.749e-18
+    c323 (\30\:vout \18\:vss) capacitor c=8.749e-18
+    c324 (\21\:vout \13\:net25) capacitor c=4.181e-18
+    c325 (\27\:vout \17\:net25) capacitor c=4.181e-18
+    c326 (\30\:vout \19\:net25) capacitor c=4.181e-18
+    c327 (\27\:vout \14\:net25) capacitor c=4.181e-18
+    c328 (\24\:vout \15\:net25) capacitor c=4.181e-18
+    c329 (\24\:vout \12\:net25) capacitor c=4.444e-18
+    c330 (\12\:vout \18\:net25) capacitor c=5.327e-18
+    c331 (\15\:ibias vss) capacitor c=1.108e-16
+    c332 (\3\:net024 vss) capacitor c=2.784e-18
+    c333 (\31\:vdd vss) capacitor c=1.458e-18
+    c334 (\28\:vdd vss) capacitor c=1.458e-18
+    c335 (\19\:vdd vss) capacitor c=3.197e-18
+    c336 (\30\:vout vss) capacitor c=4.886e-18
+    c337 (\27\:vout vss) capacitor c=7.052e-19
+    c338 (\24\:vout vss) capacitor c=9.455e-18
+    c339 (\21\:vout vss) capacitor c=1.082e-18
+    c340 (\41\:net25 vss) capacitor c=2.784e-18
+    c341 (\2\:net17 vss) capacitor c=1.458e-18
+    c342 (\12\:net17 vss) capacitor c=1.683e-18
+    c343 (\6\:net25 vss) capacitor c=1.458e-18
+    c344 (\12\:net25 vss) capacitor c=1.219e-18
+    c345 (\13\:net25 vss) capacitor c=1.147e-18
+    c346 (\14\:net25 vss) capacitor c=1.147e-18
+    c347 (\15\:net25 vss) capacitor c=1.147e-18
+    c348 (\16\:net25 vss) capacitor c=5.327e-18
+    c349 (\17\:net25 vss) capacitor c=1.147e-18
+    c350 (\19\:net25 vss) capacitor c=1.147e-18
+    c351 (\6\:ibias vss) capacitor c=5.717e-17
+    c352 (\7\:ibias vss) capacitor c=3.046e-17
+    c353 (\8\:ibias vss) capacitor c=3.037e-17
+    c354 (\9\:ibias vss) capacitor c=3.046e-17
+    c355 (\10\:ibias vss) capacitor c=3.037e-17
+    c356 (\11\:ibias vss) capacitor c=3.046e-17
+    c357 (\12\:ibias vss) capacitor c=3.037e-17
+    c358 (\13\:ibias vss) capacitor c=3.046e-17
+    c359 (\14\:ibias vss) capacitor c=8.87e-17
+    c360 (\17\:ibias vss) capacitor c=1.019e-16
+    c361 (\8\:vout vss) capacitor c=1.147e-18
+    c362 (\9\:vout vss) capacitor c=2.366e-18
+    c363 (\10\:vout vss) capacitor c=2.294e-18
+    c364 (\11\:vout vss) capacitor c=2.294e-18
+    c365 (\37\:vdd vss) capacitor c=1.683e-18
+    C1_1__rcx (\30\:net25 \5\:net024) gpdk090_mimcap area=5.40563e-10 \
+        perim=9.3e-05 m=1
+    C1 (\57\:net25 \7\:net024) gpdk090_mimcap area=5.40563e-10 \
+        perim=9.3e-05 m=1
+    rg1 (net25 \31\:net25) resistor r=0.2172 c=0
+    rg6 (\31\:net25 \36\:net25) resistor r=0.01205 c=0
+    rg11 (\36\:net25 \41\:net25) resistor r=0.0118 c=0
+    rg17 (\41\:net25 \47\:net25) resistor r=0.01217 c=0
+    rg22 (\47\:net25 \52\:net25) resistor r=0.01178 c=0
+    rg27 (\41\:net25 \58\:net25) resistor r=0.01878 c=0
+    rg32 (\58\:net25 \63\:net25) resistor r=0.01205 c=0
+    rg37 (\63\:net25 \68\:net25) resistor r=0.01207 c=0
+    rg43 (\68\:net25 \74\:net25) resistor r=0.01154 c=0
+    rg48 (\74\:net25 \79\:net25) resistor r=0.01223 c=0
+    rg52 (\79\:net25 \57\:net25) resistor r=0.007143 c=0
+    rg53 (\30\:net25 \31\:net25) resistor r=0.007692 c=0
+    rg54 (\30\:net25 \31\:net25) resistor r=0.007143 c=0
+    rg55 (\30\:net25 \31\:net25) resistor r=0.007692 c=0
+    rg56 (\30\:net25 \31\:net25) resistor r=0.007692 c=0
+    rg57 (\30\:net25 \31\:net25) resistor r=0.007143 c=0
+    rg58 (\30\:net25 \36\:net25) resistor r=0.008284 c=0
+    rg59 (\30\:net25 \36\:net25) resistor r=0.007692 c=0
+    rg60 (\30\:net25 \36\:net25) resistor r=0.008284 c=0
+    rg61 (\30\:net25 \36\:net25) resistor r=0.008284 c=0
+    rg62 (\30\:net25 \36\:net25) resistor r=0.007692 c=0
+    rg63 (\30\:net25 \41\:net25) resistor r=0.007692 c=0
+    rg64 (\30\:net25 \41\:net25) resistor r=0.007143 c=0
+    rg65 (\30\:net25 \41\:net25) resistor r=0.007692 c=0
+    rg66 (\30\:net25 \41\:net25) resistor r=0.007692 c=0
+    rg67 (\30\:net25 \41\:net25) resistor r=0.007143 c=0
+    rg68 (\30\:net25 \47\:net25) resistor r=0.008284 c=0
+    rg69 (\30\:net25 \47\:net25) resistor r=0.007692 c=0
+    rg70 (\30\:net25 \47\:net25) resistor r=0.008284 c=0
+    rg71 (\30\:net25 \47\:net25) resistor r=0.008284 c=0
+    rg72 (\30\:net25 \47\:net25) resistor r=0.007692 c=0
+    rg73 (\30\:net25 \52\:net25) resistor r=0.008284 c=0
+    rg74 (\30\:net25 \52\:net25) resistor r=0.007692 c=0
+    rg75 (\30\:net25 \52\:net25) resistor r=0.008284 c=0
+    rg76 (\30\:net25 \52\:net25) resistor r=0.008284 c=0
+    rg77 (\30\:net25 \52\:net25) resistor r=0.007692 c=0
+    rg78 (\57\:net25 \58\:net25) resistor r=0.008284 c=0
+    rg79 (\57\:net25 \58\:net25) resistor r=0.008284 c=0
+    rg80 (\57\:net25 \58\:net25) resistor r=0.007692 c=0
+    rg81 (\57\:net25 \58\:net25) resistor r=0.008284 c=0
+    rg82 (\57\:net25 \58\:net25) resistor r=0.007692 c=0
+    rg83 (\57\:net25 \63\:net25) resistor r=0.007692 c=0
+    rg84 (\57\:net25 \63\:net25) resistor r=0.007692 c=0
+    rg85 (\57\:net25 \63\:net25) resistor r=0.007143 c=0
+    rg86 (\57\:net25 \63\:net25) resistor r=0.007692 c=0
+    rg87 (\57\:net25 \63\:net25) resistor r=0.007143 c=0
+    rg88 (\57\:net25 \68\:net25) resistor r=0.008284 c=0
+    rg89 (\57\:net25 \68\:net25) resistor r=0.008284 c=0
+    rg90 (\57\:net25 \68\:net25) resistor r=0.007692 c=0
+    rg91 (\57\:net25 \68\:net25) resistor r=0.008284 c=0
+    rg92 (\57\:net25 \68\:net25) resistor r=0.007692 c=0
+    rg93 (\57\:net25 \74\:net25) resistor r=0.008284 c=0
+    rg94 (\57\:net25 \74\:net25) resistor r=0.008284 c=0
+    rg95 (\57\:net25 \74\:net25) resistor r=0.007692 c=0
+    rg96 (\57\:net25 \74\:net25) resistor r=0.008284 c=0
+    rg97 (\57\:net25 \74\:net25) resistor r=0.007692 c=0
+    rg98 (\57\:net25 \79\:net25) resistor r=0.007692 c=0
+    rg99 (\57\:net25 \79\:net25) resistor r=0.007692 c=0
+    rg100 (\57\:net25 \79\:net25) resistor r=0.007143 c=0
+    rg101 (\57\:net25 \79\:net25) resistor r=0.007692 c=0
+    rh1 (net25 \2\:net25) resistor r=2.5262 c=0
+    rh2 (\3\:net024 \5\:net024) resistor r=0.9088 c=0
+    rh4 (\5\:net024 \7\:net024) resistor r=0.06404 c=0
+    ri1 (\1\:vin vin) resistor r=4.4413 c=0
+    ri2 (\1\:vip vip) resistor r=4.548 c=0
+    ri4 (\2\:ibias ibias) resistor r=8.897 c=0
+    ri5 (ibias \4\:ibias) resistor r=3.9013 c=0
+    ri6 (\1\:ibias \2\:ibias) resistor r=1.3636 c=0
+    ri8 (\2\:net17 \4\:net17) resistor r=3.0669 c=0
+    ri9 (\4\:net17 \5\:net17) resistor r=4.291 c=0
+    ri10 (\4\:net17 \7\:net17) resistor r=19.8538 c=0
+    ri12 (net17 \2\:net17) resistor r=1.875 c=0
+    ri13 (\6\:net17 \7\:net17) resistor r=7.5 c=0
+    ri15 (\2\:net20 \4\:net20) resistor r=1.8285 c=0
+    ri16 (\4\:net20 \5\:net20) resistor r=3.9069 c=0
+    ri17 (\5\:net20 \6\:net20) resistor r=4.7622 c=0
+    ri18 (\6\:net20 \8\:net20) resistor r=2.5936 c=0
+    ri20 (\4\:net20 \11\:net20) resistor r=0.7955 c=0
+    ri22 (\5\:net20 \14\:net20) resistor r=12.6369 c=0
+    ri24 (\6\:net20 \17\:net20) resistor r=1.5653 c=0
+    ri26 (net20 \2\:net20) resistor r=7.5 c=0
+    ri27 (\7\:net20 \8\:net20) resistor r=7.5 c=0
+    ri28 (\10\:net20 \11\:net20) resistor r=7.5 c=0
+    ri29 (\13\:net20 \14\:net20) resistor r=1.3636 c=0
+    ri30 (\16\:net20 \17\:net20) resistor r=7.5 c=0
+    ri31 (\3\:net25 \4\:net25) resistor r=25.644 c=0
+    ri32 (\4\:net25 \6\:net25) resistor r=2.945 c=0
+    ri34 (\4\:net25 \2\:net25) resistor r=10.4446 c=0
+    ri35 (\2\:net25 \9\:net25) resistor r=8.613 c=0
+    ri37 (\5\:net25 \6\:net25) resistor r=1.875 c=0
+    ri38 (\8\:net25 \9\:net25) resistor r=7.5 c=0
+    ri40 (net024 \3\:net024) resistor r=1.1608 c=0
+    ri41 (\3\:avC13 avC13) resistor r=0.7333 c=0
+    ri42 (\3\:avC11 avC11) resistor r=5.7333 c=0
+    ri43 (\3\:avC12 avC12) resistor r=0.7333 c=0
+    ri44 (\3\:avC10 avC10) resistor r=5.7333 c=0
+    ri46 (\4\:vout \6\:vout) resistor r=17.5935 c=0
+    ri47 (\6\:vout vout) resistor r=19.7656 c=0
+    ri48 (vout \7\:vout) resistor r=22.1878 c=0
+    ri49 (\7\:vout \8\:vout) resistor r=0.6708 c=0
+    ri50 (\8\:vout \9\:vout) resistor r=1.0575 c=0
+    ri51 (\9\:vout \10\:vout) resistor r=1.0872 c=0
+    ri52 (\10\:vout \11\:vout) resistor r=1.0872 c=0
+    ri53 (\11\:vout \13\:vout) resistor r=4.205 c=0
+    ri54 (\13\:vout \14\:vout) resistor r=0.97 c=0
+    ri55 (\14\:vout \12\:vout) resistor r=2.3353 c=0
+    ri56 (\6\:vout \15\:vout) resistor r=1.5308 c=0
+    ri57 (\15\:vout \16\:vout) resistor r=2.6472 c=0
+    ri58 (\16\:vout \18\:vout) resistor r=6.4236 c=0
+    ri60 (\7\:vout \1\:vout) resistor r=2.5927 c=0
+    ri62 (\8\:vout \22\:vout) resistor r=3.1469 c=0
+    ri63 (\22\:vout \23\:vout) resistor r=0.04202 c=0
+    ri64 (\23\:vout \21\:vout) resistor r=1.4058 c=0
+    ri65 (\9\:vout \25\:vout) resistor r=3.1173 c=0
+    ri66 (\25\:vout \26\:vout) resistor r=0.04202 c=0
+    ri67 (\26\:vout \24\:vout) resistor r=1.4058 c=0
+    ri68 (\10\:vout \28\:vout) resistor r=3.1173 c=0
+    ri69 (\28\:vout \29\:vout) resistor r=0.04202 c=0
+    ri70 (\29\:vout \27\:vout) resistor r=1.4058 c=0
+    ri71 (\11\:vout \31\:vout) resistor r=3.1173 c=0
+    ri72 (\31\:vout \32\:vout) resistor r=0.04202 c=0
+    ri73 (\32\:vout \30\:vout) resistor r=1.4058 c=0
+    ri74 (\15\:vout \34\:vout) resistor r=14.292 c=0
+    ri76 (\16\:vout \36\:vout) resistor r=4.0022 c=0
+    ri77 (\36\:vout \38\:vout) resistor r=4.1103 c=0
+    ri79 (\36\:vout \41\:vout) resistor r=5.8053 c=0
+    ri81 (\3\:vout \4\:vout) resistor r=1.0714 c=0
+    ri82 (\12\:vout \13\:vout) resistor r=1.3636 c=0
+    ri83 (\17\:vout \18\:vout) resistor r=1.0714 c=0
+    ri84 (\21\:vout \22\:vout) resistor r=1.3636 c=0
+    ri85 (\24\:vout \25\:vout) resistor r=1.3636 c=0
+    ri86 (\27\:vout \28\:vout) resistor r=1.3636 c=0
+    ri87 (\30\:vout \31\:vout) resistor r=1.3636 c=0
+    ri88 (\33\:vout \34\:vout) resistor r=1.0714 c=0
+    ri89 (\37\:vout \38\:vout) resistor r=1.0714 c=0
+    ri90 (\40\:vout \41\:vout) resistor r=1.0714 c=0
+    ri92 (\2\:vss vss) resistor r=4.0777 c=0
+    ri93 (vss \5\:vss) resistor r=4.0777 c=0
+    ri95 (vss \8\:vss) resistor r=4.0777 c=0
+    ri97 (vss \11\:vss) resistor r=4.0777 c=0
+    ri99 (vss \14\:vss) resistor r=4.0777 c=0
+    ri101 (vss \17\:vss) resistor r=1.3617 c=0
+    ri104 (vss \21\:vss) resistor r=22.6888 c=0
+    ri106 (vss \24\:vss) resistor r=4.9577 c=0
+    ri108 (vss \27\:vss) resistor r=1.6396 c=0
+    ri111 (vss \30\:vss) resistor r=22.8555 c=0
+    ri113 (vss \33\:vss) resistor r=5.6244 c=0
+    ri115 (vss \35\:vss) resistor r=1.8501 c=0
+    ri118 (\1\:vss \2\:vss) resistor r=1.0714 c=0
+    ri119 (\4\:vss \5\:vss) resistor r=1.0714 c=0
+    ri120 (\7\:vss \8\:vss) resistor r=1.0714 c=0
+    ri121 (\10\:vss \11\:vss) resistor r=1.0714 c=0
+    ri122 (\13\:vss \14\:vss) resistor r=1.0714 c=0
+    ri123 (\16\:vss \17\:vss) resistor r=1.0714 c=0
+    ri124 (\18\:vss \17\:vss) resistor r=1.0714 c=0
+    ri125 (\18\:vss \21\:vss) resistor r=7.5 c=0
+    ri126 (\23\:vss \24\:vss) resistor r=1.3636 c=0
+    ri127 (\26\:vss \27\:vss) resistor r=1.3636 c=0
+    ri128 (\18\:vss \27\:vss) resistor r=1.3636 c=0
+    ri129 (\18\:vss \30\:vss) resistor r=7.5 c=0
+    ri130 (\32\:vss \33\:vss) resistor r=1.3636 c=0
+    ri131 (\18\:vss \35\:vss) resistor r=1.3636 c=0
+    ri132 (\36\:vss \35\:vss) resistor r=1.3636 c=0
+    ri133 (\2\:vdd \3\:vdd) resistor r=0.04202 c=0
+    ri134 (\3\:vdd \4\:vdd) resistor r=0.04217 c=0
+    ri135 (\4\:vdd vdd) resistor r=2.4461 c=0
+    ri136 (vdd \6\:vdd) resistor r=2.4461 c=0
+    ri137 (\6\:vdd \7\:vdd) resistor r=0.04217 c=0
+    ri138 (\7\:vdd \5\:vdd) resistor r=1.4057 c=0
+    ri139 (vdd \9\:vdd) resistor r=2.4461 c=0
+    ri140 (\9\:vdd \10\:vdd) resistor r=0.04217 c=0
+    ri141 (\10\:vdd \8\:vdd) resistor r=1.4057 c=0
+    ri142 (vdd \12\:vdd) resistor r=2.4461 c=0
+    ri143 (\12\:vdd \13\:vdd) resistor r=0.04217 c=0
+    ri144 (\13\:vdd \11\:vdd) resistor r=1.4057 c=0
+    ri145 (vdd \15\:vdd) resistor r=2.4461 c=0
+    ri146 (\15\:vdd \16\:vdd) resistor r=0.04217 c=0
+    ri147 (\16\:vdd \14\:vdd) resistor r=1.4057 c=0
+    ri148 (vdd \18\:vdd) resistor r=0.8464 c=0
+    ri150 (\18\:vdd \21\:vdd) resistor r=0.04217 c=0
+    ri151 (\21\:vdd \22\:vdd) resistor r=0.04202 c=0
+    ri152 (\22\:vdd \19\:vdd) resistor r=1.3636 c=0
+    ri153 (vdd \24\:vdd) resistor r=4.5277 c=0
+    ri155 (vdd \27\:vdd) resistor r=1.5038 c=0
+    ri158 (vdd \32\:vdd) resistor r=1.5059 c=0
+    ri161 (vdd \37\:vdd) resistor r=4.5344 c=0
+    ri163 (\1\:vdd \2\:vdd) resistor r=1.3636 c=0
+    ri164 (\1\:vdd \4\:vdd) resistor r=1.3636 c=0
+    ri165 (\5\:vdd \6\:vdd) resistor r=1.3636 c=0
+    ri166 (\8\:vdd \9\:vdd) resistor r=1.3636 c=0
+    ri167 (\11\:vdd \12\:vdd) resistor r=1.3636 c=0
+    ri168 (\14\:vdd \15\:vdd) resistor r=1.3636 c=0
+    ri169 (\17\:vdd \18\:vdd) resistor r=1.3636 c=0
+    ri170 (\19\:vdd \18\:vdd) resistor r=1.3636 c=0
+    ri171 (\17\:vdd \22\:vdd) resistor r=1.3636 c=0
+    ri172 (\23\:vdd \24\:vdd) resistor r=1.875 c=0
+    ri173 (\26\:vdd \27\:vdd) resistor r=1.875 c=0
+    ri174 (\28\:vdd \27\:vdd) resistor r=1.875 c=0
+    ri175 (\31\:vdd \32\:vdd) resistor r=1.875 c=0
+    ri176 (\33\:vdd \32\:vdd) resistor r=1.875 c=0
+    ri177 (\36\:vdd \37\:vdd) resistor r=1.875 c=0
+    rj1 (\2\:vin \3\:vin) resistor r=38.4873 c=0
+    rj2 (\3\:vin \1\:vin) resistor r=590.89 c=0
+    rj3 (\3\:vin \4\:vin) resistor r=109.398 c=0
+    rj4 (\9\:net17 \10\:net17) resistor r=23.5843 c=0
+    rj5 (\10\:net17 \11\:net17) resistor r=74.4963 c=0
+    rj6 (\11\:net17 \12\:net17) resistor r=15.0749 c=0
+    rj7 (\12\:net17 \5\:net17) resistor r=491.641 c=0
+    rj8 (\10\:net17 \13\:net17) resistor r=7.9295 c=0
+    rj9 (\11\:net17 \14\:net17) resistor r=8.94 c=0
+    rj10 (\12\:net17 \15\:net17) resistor r=41.8977 c=0
+    rj11 (\2\:vip \3\:vip) resistor r=40.4873 c=0
+    rj12 (\3\:vip \1\:vip) resistor r=1499.89 c=0
+    rj13 (\3\:vip \4\:vip) resistor r=117.398 c=0
+    rj14 (avC13 \2\:avC13) resistor r=9.948 c=0
+    rj15 (net024 \4\:net024) resistor r=9.948 c=0
+    rj16 (\3\:avC13 \4\:avC13) resistor r=9.948 c=0
+    rj17 (avC11 \2\:avC11) resistor r=9.948 c=0
+    rj18 (avC12 \2\:avC12) resistor r=9.948 c=0
+    rj19 (\3\:avC11 \4\:avC11) resistor r=4.948 c=0
+    rj20 (\3\:avC12 \4\:avC12) resistor r=9.948 c=0
+    rj21 (avC10 \2\:avC10) resistor r=9.948 c=0
+    rj22 (\1\:vout \2\:vout) resistor r=9.948 c=0
+    rj23 (\3\:avC10 \4\:avC10) resistor r=4.948 c=0
+    rj24 (\11\:net25 \12\:net25) resistor r=256.017 c=0
+    rj25 (\12\:net25 \13\:net25) resistor r=77.7872 c=0
+    rj26 (\13\:net25 \14\:net25) resistor r=77.7872 c=0
+    rj27 (\14\:net25 \15\:net25) resistor r=77.7872 c=0
+    rj28 (\15\:net25 \16\:net25) resistor r=77.7872 c=0
+    rj29 (\16\:net25 \17\:net25) resistor r=77.7872 c=0
+    rj30 (\17\:net25 \18\:net25) resistor r=77.7872 c=0
+    rj31 (\18\:net25 \19\:net25) resistor r=77.7872 c=0
+    rj32 (\19\:net25 \20\:net25) resistor r=77.7872 c=0
+    rj33 (\20\:net25 \3\:net25) resistor r=917.585 c=0
+    rj34 (\12\:net25 \21\:net25) resistor r=36.8 c=0
+    rj35 (\13\:net25 \22\:net25) resistor r=36.8 c=0
+    rj36 (\14\:net25 \23\:net25) resistor r=36.8 c=0
+    rj37 (\15\:net25 \24\:net25) resistor r=36.8 c=0
+    rj38 (\16\:net25 \25\:net25) resistor r=36.8 c=0
+    rj39 (\17\:net25 \26\:net25) resistor r=36.8 c=0
+    rj40 (\18\:net25 \27\:net25) resistor r=36.8 c=0
+    rj41 (\19\:net25 \28\:net25) resistor r=36.8 c=0
+    rj42 (\20\:net25 \29\:net25) resistor r=36.8 c=0
+    rj43 (\5\:ibias \6\:ibias) resistor r=29.4045 c=0
+    rj44 (\6\:ibias \7\:ibias) resistor r=12.4345 c=0
+    rj45 (\7\:ibias \8\:ibias) resistor r=12.4345 c=0
+    rj46 (\8\:ibias \9\:ibias) resistor r=12.4345 c=0
+    rj47 (\9\:ibias \10\:ibias) resistor r=12.4345 c=0
+    rj48 (\10\:ibias \11\:ibias) resistor r=12.4345 c=0
+    rj49 (\11\:ibias \12\:ibias) resistor r=12.4345 c=0
+    rj50 (\12\:ibias \13\:ibias) resistor r=12.4345 c=0
+    rj51 (\13\:ibias \14\:ibias) resistor r=12.4345 c=0
+    rj52 (\14\:ibias \15\:ibias) resistor r=377.579 c=0
+    rj53 (\15\:ibias \16\:ibias) resistor r=25.4877 c=0
+    rj54 (\16\:ibias \17\:ibias) resistor r=60.5222 c=0
+    rj55 (\17\:ibias \18\:ibias) resistor r=17.9217 c=0
+    rj56 (\18\:ibias \4\:ibias) resistor r=520.183 c=0
+    rj57 (\6\:ibias \19\:ibias) resistor r=16.9091 c=0
+    rj58 (\7\:ibias \20\:ibias) resistor r=16.9091 c=0
+    rj59 (\8\:ibias \21\:ibias) resistor r=16.9091 c=0
+    rj60 (\9\:ibias \22\:ibias) resistor r=16.9091 c=0
+    rj61 (\10\:ibias \23\:ibias) resistor r=16.9091 c=0
+    rj62 (\11\:ibias \24\:ibias) resistor r=16.9091 c=0
+    rj63 (\12\:ibias \25\:ibias) resistor r=16.9091 c=0
+    rj64 (\13\:ibias \26\:ibias) resistor r=16.9091 c=0
+    rj65 (\14\:ibias \27\:ibias) resistor r=16.9091 c=0
+    rj66 (\16\:ibias \28\:ibias) resistor r=19.8345 c=0
+    rj67 (\17\:ibias \29\:ibias) resistor r=21.2345 c=0
+    rj68 (\18\:ibias \30\:ibias) resistor r=279.565 c=0
+    R2_4__rcx (\18\:vss \2\:vout \4\:avC10) ressnpoly_pcell_0 segL=1.1e-05 \
+        segW=5e-07
+    R2_3__rcx (\18\:vss \4\:avC12 \2\:avC10) ressnpoly_pcell_0 \
+        segL=1.1e-05 segW=5e-07
+    R2_2__rcx (\18\:vss \2\:avC12 \4\:avC11) ressnpoly_pcell_0 \
+        segL=1.1e-05 segW=5e-07
+    R2_1__rcx (\18\:vss \4\:avC13 \2\:avC11) ressnpoly_pcell_0 \
+        segL=1.1e-05 segW=5e-07
+    R2 (\18\:vss \2\:avC13 \4\:net024) ressnpoly_pcell_0 segL=1.1e-05 \
+        segW=5e-07
+    PM1_1__rcx (\23\:vdd \9\:net17 \5\:net25 \28\:vdd) gpdk090_pmos1v \
+        w=2.25e-06 l=5e-07 as=0.36p ad=0.63p ps=2.57u pd=5.06u m=(1)*(1) \
+        simM=(1)*(1)
+    PM1 (\5\:net25 \13\:net17 \26\:vdd \28\:vdd) gpdk090_pmos1v w=2.25e-06 \
+        l=5e-07 as=0.63p ad=0.36p ps=5.06u pd=2.57u m=(1)*(1) simM=(1)*(1)
+    PM0_1__rcx (\36\:vdd \15\:net17 net17 \31\:vdd) gpdk090_pmos1v \
+        w=2.25e-06 l=5e-07 as=0.36p ad=0.63p ps=2.57u pd=5.06u m=(1)*(1) \
+        simM=(1)*(1)
+    PM0 (net17 \14\:net17 \33\:vdd \31\:vdd) gpdk090_pmos1v w=2.25e-06 \
+        l=5e-07 as=0.63p ad=0.36p ps=5.06u pd=2.57u m=(1)*(1) simM=(1)*(1)
+    PM2_9__rcx (\12\:vout \29\:net25 \17\:vdd \19\:vdd) gpdk090_pmos1v \
+        w=5.8e-06 l=5e-07 as=1.624p ad=0.928p ps=12.16u pd=6.12u m=(1)*(1) \
+        simM=(1)*(1)
+    PM2_8__rcx (\14\:vdd \28\:net25 \12\:vout \19\:vdd) gpdk090_pmos1v \
+        w=5.8e-06 l=5e-07 as=0.928p ad=0.928p ps=6.12u pd=6.12u m=(1)*(1) \
+        simM=(1)*(1)
+    PM2_7__rcx (\30\:vout \27\:net25 \14\:vdd \19\:vdd) gpdk090_pmos1v \
+        w=5.8e-06 l=5e-07 as=0.928p ad=0.928p ps=6.12u pd=6.12u m=(1)*(1) \
+        simM=(1)*(1)
+    PM2_6__rcx (\11\:vdd \26\:net25 \30\:vout \19\:vdd) gpdk090_pmos1v \
+        w=5.8e-06 l=5e-07 as=0.928p ad=0.928p ps=6.12u pd=6.12u m=(1)*(1) \
+        simM=(1)*(1)
+    PM2_5__rcx (\27\:vout \25\:net25 \11\:vdd \19\:vdd) gpdk090_pmos1v \
+        w=5.8e-06 l=5e-07 as=0.928p ad=0.928p ps=6.12u pd=6.12u m=(1)*(1) \
+        simM=(1)*(1)
+    PM2_4__rcx (\8\:vdd \24\:net25 \27\:vout \19\:vdd) gpdk090_pmos1v \
+        w=5.8e-06 l=5e-07 as=0.928p ad=0.928p ps=6.12u pd=6.12u m=(1)*(1) \
+        simM=(1)*(1)
+    PM2_3__rcx (\24\:vout \23\:net25 \8\:vdd \19\:vdd) gpdk090_pmos1v \
+        w=5.8e-06 l=5e-07 as=0.928p ad=0.928p ps=6.12u pd=6.12u m=(1)*(1) \
+        simM=(1)*(1)
+    PM2_2__rcx (\5\:vdd \22\:net25 \24\:vout \19\:vdd) gpdk090_pmos1v \
+        w=5.8e-06 l=5e-07 as=0.928p ad=0.928p ps=6.12u pd=6.12u m=(1)*(1) \
+        simM=(1)*(1)
+    PM2_1__rcx (\21\:vout \21\:net25 \5\:vdd \19\:vdd) gpdk090_pmos1v \
+        w=5.8e-06 l=5e-07 as=0.928p ad=0.928p ps=6.12u pd=6.12u m=(1)*(1) \
+        simM=(1)*(1)
+    PM2 (\1\:vdd \11\:net25 \21\:vout \19\:vdd) gpdk090_pmos1v w=5.8e-06 \
+        l=5e-07 as=0.928p ad=1.624p ps=6.12u pd=12.16u m=(1)*(1) \
+        simM=(1)*(1)
+    NM1_1__rcx (\10\:net20 \4\:vip \8\:net25 \18\:vss) gpdk090_nmos1v \
+        w=6.25e-07 l=5e-07 as=0.1p ad=0.175p ps=0.945u pd=1.81u m=(1)*(1) \
+        simM=(1)*(1)
+    NM1 (\8\:net25 \2\:vip net20 \18\:vss) gpdk090_nmos1v w=6.25e-07 \
+        l=5e-07 as=0.175p ad=0.1p ps=1.81u pd=0.945u m=(1)*(1) \
+        simM=(1)*(1)
+    NM0_1__rcx (\16\:net20 \2\:vin \6\:net17 \18\:vss) gpdk090_nmos1v \
+        w=6.25e-07 l=5e-07 as=0.1p ad=0.175p ps=0.945u pd=1.81u m=(1)*(1) \
+        simM=(1)*(1)
+    NM0 (\6\:net17 \4\:vin \7\:net20 \18\:vss) gpdk090_nmos1v w=6.25e-07 \
+        l=5e-07 as=0.175p ad=0.1p ps=1.81u pd=0.945u m=(1)*(1) \
+        simM=(1)*(1)
+    NM2_1__rcx (\32\:vss \30\:ibias \1\:ibias \18\:vss) gpdk090_nmos1v \
+        w=3e-06 l=1e-06 as=0.48p ad=0.84p ps=3.32u pd=6.56u m=(1)*(1) \
+        simM=(1)*(1)
+    NM2 (\1\:ibias \29\:ibias \36\:vss \18\:vss) gpdk090_nmos1v w=3e-06 \
+        l=1e-06 as=0.84p ad=0.48p ps=6.56u pd=3.32u m=(1)*(1) simM=(1)*(1)
+    NM3_1__rcx (\23\:vss \15\:ibias \13\:net20 \18\:vss) gpdk090_nmos1v \
+        w=3e-06 l=1e-06 as=0.48p ad=0.84p ps=3.32u pd=6.56u m=(1)*(1) \
+        simM=(1)*(1)
+    NM3 (\13\:net20 \28\:ibias \26\:vss \18\:vss) gpdk090_nmos1v w=3e-06 \
+        l=1e-06 as=0.84p ad=0.48p ps=6.56u pd=3.32u m=(1)*(1) simM=(1)*(1)
+    NM4_9__rcx (\17\:vout \27\:ibias \16\:vss \18\:vss) gpdk090_nmos1v \
+        w=3.8e-06 l=1e-06 as=1.064p ad=0.608p ps=8.16u pd=4.12u m=(1)*(1) \
+        simM=(1)*(1)
+    NM4_8__rcx (\13\:vss \26\:ibias \17\:vout \18\:vss) gpdk090_nmos1v \
+        w=3.8e-06 l=1e-06 as=0.608p ad=0.608p ps=4.12u pd=4.12u m=(1)*(1) \
+        simM=(1)*(1)
+    NM4_7__rcx (\37\:vout \25\:ibias \13\:vss \18\:vss) gpdk090_nmos1v \
+        w=3.8e-06 l=1e-06 as=0.608p ad=0.608p ps=4.12u pd=4.12u m=(1)*(1) \
+        simM=(1)*(1)
+    NM4_6__rcx (\10\:vss \24\:ibias \37\:vout \18\:vss) gpdk090_nmos1v \
+        w=3.8e-06 l=1e-06 as=0.608p ad=0.608p ps=4.12u pd=4.12u m=(1)*(1) \
+        simM=(1)*(1)
+    NM4_5__rcx (\40\:vout \23\:ibias \10\:vss \18\:vss) gpdk090_nmos1v \
+        w=3.8e-06 l=1e-06 as=0.608p ad=0.608p ps=4.12u pd=4.12u m=(1)*(1) \
+        simM=(1)*(1)
+    NM4_4__rcx (\7\:vss \22\:ibias \40\:vout \18\:vss) gpdk090_nmos1v \
+        w=3.8e-06 l=1e-06 as=0.608p ad=0.608p ps=4.12u pd=4.12u m=(1)*(1) \
+        simM=(1)*(1)
+    NM4_3__rcx (\33\:vout \21\:ibias \7\:vss \18\:vss) gpdk090_nmos1v \
+        w=3.8e-06 l=1e-06 as=0.608p ad=0.608p ps=4.12u pd=4.12u m=(1)*(1) \
+        simM=(1)*(1)
+    NM4_2__rcx (\4\:vss \20\:ibias \33\:vout \18\:vss) gpdk090_nmos1v \
+        w=3.8e-06 l=1e-06 as=0.608p ad=0.608p ps=4.12u pd=4.12u m=(1)*(1) \
+        simM=(1)*(1)
+    NM4_1__rcx (\3\:vout \19\:ibias \4\:vss \18\:vss) gpdk090_nmos1v \
+        w=3.8e-06 l=1e-06 as=0.608p ad=0.608p ps=4.12u pd=4.12u m=(1)*(1) \
+        simM=(1)*(1)
+    NM4 (\1\:vss \5\:ibias \3\:vout \18\:vss) gpdk090_nmos1v w=3.8e-06 \
+        l=1e-06 as=0.608p ad=1.064p ps=4.12u pd=8.16u m=(1)*(1) \
+        simM=(1)*(1)
+ends opamp_2_stage
+// End of subcircuit definition.
+
+// Library name: opamp_2_stage
+// Cell name: opamp_2_stage_tb_ol
+// View name: schematic
+// Inherited view list: spectre cmos_sch cmos.sch schematic veriloga ahdl
+I0 (ibias vdd net2 vip vout vss) opamp_2_stage
+C1 (net2 vss) capacitor c=1
+C0 (vout 0) capacitor c=5p
+I6 (vdd ibias) isource dc=16u type=dc
+V2 (vip 0) vsource dc=vcm mag=1 type=dc
+V1 (vss 0) vsource dc=0 type=dc
+V0 (vdd 0) vsource dc=vdd type=dc
+L0 (net2 vout) inductor l=1G
+simulatorOptions options reltol=1e-3 vabstol=1e-6 iabstol=1e-12 temp=27 \
+    tnom=27 scalem=1.0 scale=1.0 gmin=1e-12 rforce=1 maxnotes=5 maxwarns=5 \
+    digits=5 cols=80 pivrel=1e-3 sensfile="../psf/sens.output" \
+    checklimitdest=psf 
+dcOp dc write="spectre.dc" maxiters=150 maxsteps=10000 annotate=status
+dcOpInfo info what=oppoint where=rawfile
+ac ac start=10 stop=1G dec=20 annotate=status 
+modelParameter info what=models where=rawfile
+element info what=inst where=rawfile
+outputParameter info what=output where=rawfile
+designParamVals info what=parameters where=rawfile
+primitives info what=primitives where=rawfile
+subckts info what=subckts  where=rawfile
+saveOptions options save=allpub
