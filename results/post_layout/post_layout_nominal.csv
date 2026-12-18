@@ -1,0 +1,12 @@
+testbench,output,unit,pre_layout,post_layout
+tb_ol,DC gain,dB,67.40,67.36
+tb_ol,GBW,MHz,12.59,11.75
+tb_ol,phase margin,deg,70.44,71.58
+tb_ol,output DC,mV,800.0,800
+tb_fd,10-90% rate rising,V/us,10.82,9.96
+tb_fd,10-90% rate falling,V/us,-10.52,-9.819
+tb_fd,peak rising slope,V/us,,12.57
+tb_fd,follower upper input,V,1.140,1.136
+tb_cmrr,CMRR,dB,77.04,77.05
+tb_cmrr,PSRR+,dB,70.98,70.91
+tb_cmrr,PSRR-,dB,110.20,109.7

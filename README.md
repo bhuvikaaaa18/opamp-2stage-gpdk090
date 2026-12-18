@@ -4,7 +4,7 @@ Design, hand calculation and simulation of a two-stage operational amplifier in 
 Cadence **gpdk090** (90 nm) process, using Virtuoso Schematic Editor and **ADE XL** with Spectre.
 
 **Status:** all specifications met at the nominal corner (TT, 27 °C, VDD = 1.2 V).
-PVT corners (see [section 7](#7-pvt-corners)): tb_ol passes all 45 corners; tb_fd true slew rate ≥ 11.2 V/µs in all 45 (the 10–90 % edge rate dips below 10 V/µs in 17 hot corners); tb_cmrr passes all 45. Monte Carlo (mismatch, [section 8](#8-monte-carlo-mismatch)): input offset σ = 6.4 mV; CMRR can drop to 65 dB. Layout ([section 9](#9-layout-drc-and-lvs)) is DRC and LVS clean; post-layout simulation is next.
+PVT corners (see [section 7](#7-pvt-corners)): tb_ol passes all 45 corners; tb_fd true slew rate ≥ 11.2 V/µs in all 45 (the 10–90 % edge rate dips below 10 V/µs in 17 hot corners); tb_cmrr passes all 45. Monte Carlo (mismatch, [section 8](#8-monte-carlo-mismatch)): input offset σ = 6.4 mV; CMRR can drop to 65 dB. Layout ([section 9](#9-layout-drc-and-lvs)) is DRC and LVS clean. Post-layout ([section 10](#10-post-layout-simulation)): gain 67.4 dB, GBW 11.75 MHz, PM 71.6°; the 10–90 % edge rate is just under target at 9.8–10.0 V/µs.
 
 ---
 
@@ -570,7 +570,7 @@ Drawn in Virtuoso Layout XL from the schematic and verified with Assura.
 - The transistors were split into fingers.
 
 The nominal, PVT and Monte Carlo results in this report were simulated **before** these changes,
-with ideal Cc and Rz and without layout parasitics. Post-layout simulation will cover both.
+with ideal Cc and Rz and without layout parasitics. [Section 10](#10-post-layout-simulation) covers both.
 
 **Problems found and fixed**
 
@@ -580,15 +580,54 @@ with ideal Cc and Rz and without layout parasitics. Post-layout simulation will 
 | DRC | Metal3 closer than 2.5 µm (1 error) | Joined the two capacitor plates and rerouted Metal3 |
 | LVS | One NM0 source finger left floating, extracted as an extra transistor | Metal1 strap joining both source fingers to `net20` |
 
-LVS also reports 2 label-short notes, from the body and source being tied together inside the
-PDK transistor cells; this is intended for devices whose source is at vdd or vss.
+The final LVS run uses the gpdk090 Assura technology setup and reports no extraction or comparison
+problems.
 
 | DRC | LVS |
 |---|---|
 | ![DRC clean](images/layout/01_drc_clean.png) | ![LVS match](images/layout/03_lvs_match.png) |
 
-## 10. Known limitations
+## 10. Post-layout simulation
 
+Parasitic R and C (coupled) were extracted with Assura RCX into an `av_extracted` view. A `config`
+view of each testbench swaps the op-amp schematic for that view; everything else is unchanged.
+Conditions: typical corner, 27 °C, VDD = 1.2 V, VCM = 0.8 V.
+
+| Parameter | Target | Pre-layout | Post-layout | Status |
+|---|---|---|---|---|
+| DC gain | ≥ 60 dB | 67.40 dB | **67.36 dB** | ✅ |
+| GBW | ≈ 10 MHz | 12.59 MHz | **11.75 MHz** | ✅ |
+| Phase margin | ≥ 60° | 70.4° | **71.6°** | ✅ |
+| True slew rate, rising (peak dV/dt) | ≥ 10 V/µs | 13.47 V/µs (Monte Carlo mean) | **12.57 V/µs** | ✅ |
+| 10–90 % edge rate, rising | ≥ 10 V/µs | 10.82 V/µs | **9.96 V/µs** | ⚠️ 0.4 % under |
+| 10–90 % edge rate, falling | ≥ 10 V/µs | 10.52 V/µs | **9.82 V/µs** | ⚠️ 1.8 % under |
+| Follower upper input (slope < 0.9) | ≥ 1.0 V | 1.140 V | **1.136 V** | ✅ |
+| CMRR (low frequency) | ≥ 70 dB | 77.04 dB | **77.05 dB** | ✅ |
+| PSRR+ (low frequency) | ≥ 60 dB | 70.98 dB | **70.91 dB** | ✅ |
+| PSRR− (low frequency) | ≥ 60 dB | 110.20 dB | **109.7 dB** | ✅ |
+
+- DC behaviour (gain, CMRR, PSRR) is practically unchanged.
+- GBW falls 6.7 %, most likely from added capacitance at the compensation node. The 10–90 % edge
+  rate follows GBW (see [section 7.2](#7-pvt-corners)) and ends just under 10 V/µs.
+- The pre-layout column uses the ideal Cc and Rz, so the difference also includes the change to
+  the PDK `mimcap` and `ressnpoly` devices, not only the wiring.
+- The currents in the tb_ol capture appear to be per finger: PM2 10.47 µA × 10 ≈ 104.7 µA
+  (pre-layout 104.5 µA).
+- Corners and Monte Carlo were not repeated on the extracted view.
+
+| Extracted view | Parasitic R and C (zoomed) |
+|---|---|
+| ![Extracted view](images/layout/04_av_extracted.png) | ![Parasitics](images/layout/05_parasitics_zoom.png) |
+
+![tb_ol post-layout](images/post_layout/01_tb_ol_post_layout.png)
+![tb_fd post-layout](images/post_layout/02_tb_fd_post_layout.png)
+![tb_cmrr post-layout](images/post_layout/03_tb_cmrr_post_layout.png)
+
+Values: [`results/post_layout/post_layout_nominal.csv`](results/post_layout/post_layout_nominal.csv).
+
+## 11. Known limitations
+
+- After layout the nominal 10–90 % edge rate is 9.96 / 9.82 V/µs, just under 10 V/µs.
 - The input pair is placed side by side, not common-centroid, so process gradients can add offset.
 - PSRR+ degrades at 20 dB/decade above ~2 kHz (Miller Cc feedthrough). Indirect (cascode)
   compensation would improve it.
@@ -598,7 +637,7 @@ PDK transistor cells; this is intended for devices whose source is at vdd or vss
   GBW falls; the true slew rate stays ≥ 11.2 V/µs.
 - Fix for the first three: a larger input pair (and mirror), e.g. 4× the area, which also
   raises gm1 and GBW.
-- The netlists in `netlists/` were exported before the stray gpdk180 `stat` include was
+- The netlists in `netlists/` still have the ideal Cc and Rz and unsplit transistors. They were exported before the stray gpdk180 `stat` include was
   removed; it did not affect the gpdk090 devices.
 
 ## Next steps
@@ -607,7 +646,7 @@ PDK transistor cells; this is intended for devices whose source is at vdd or vss
 - [x] PVT corners on all three testbenches (tb_ol 45/45, tb_fd 45/45 true SR, tb_cmrr 45/45): process NN/SS/FF/SF/FS × temperature −40/27/125 °C × VDD 1.08/1.2/1.32 V.
 - [x] Monte Carlo (mismatch): tb_ol 200, tb_fd 50, tb_cmrr 200 samples.
 - [x] Layout with clean DRC and LVS (Assura).
-- [ ] Parasitic extraction (RCX) and post-layout simulation.
+- [x] Parasitic extraction (RCX) and post-layout simulation at the nominal corner.
 
 ---
 
@@ -619,13 +658,15 @@ PDK transistor cells; this is intended for devices whose source is at vdd or vss
 ├── netlists/            auCdl netlist of the op-amp + Spectre netlists of the 3 testbenches
 ├── results/pvt/         ADE XL corner exports (CSV)
 ├── results/mc/          ADE XL Monte Carlo summaries (CSV)
+├── results/post_layout/ pre- vs post-layout values (CSV)
 └── images/
     ├── 01–04            schematics (op-amp, tb_ol, tb_fd, tb_cmrr)
     ├── 05–10            waveforms (Bode, transient/DC, slew rate, CMRR, PSRR+, PSRR−)
     ├── 11–14            ADE XL result tables
     ├── pvt/             PVT corner plots
     ├── mc/              Monte Carlo histograms
-    ├── layout/          layout, DRC and LVS results
+    ├── layout/          layout, DRC, LVS and extracted view
+    ├── post_layout/     post-layout result tables
     └── history/         initial schematic and pre-fix results
 ```
 
