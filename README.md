@@ -4,7 +4,7 @@ Design, hand calculation and simulation of a two-stage operational amplifier in 
 Cadence **gpdk090** (90 nm) process, using Virtuoso Schematic Editor and **ADE XL** with Spectre.
 
 **Status:** all specifications met at the nominal corner (TT, 27 °C, VDD = 1.2 V).
-PVT corners (see [section 7](#7-pvt-corners)): tb_ol passes all 45 corners; tb_fd slew rate misses 10 V/µs in 17 hot/slow corners. tb_cmrr and Monte Carlo are in progress.
+PVT corners (see [section 7](#7-pvt-corners)): tb_ol passes all 45 corners; tb_fd slew rate misses 10 V/µs in 17 hot/slow corners; tb_cmrr passes all 45. Monte Carlo is next.
 
 ---
 
@@ -406,6 +406,90 @@ Spectre found no DC solution in the FS/−40 °C/1.2 V corner).
 
 Raw ADE XL export: [`results/pvt/tb_fd_pvt.csv`](results/pvt/tb_fd_pvt.csv).
 
+### 7.3 tb_cmrr (CMRR, PSRR+, PSRR− at 10 Hz)
+
+Same 45 corners, three tests (AC source on the inputs, on vdd, on vss).
+
+| Spec | Requirement | Worst corner | Worst value | Best value | Result |
+|---|---|---|---|---|---|
+| CMRR | ≥ 70 dB | SS, 1.32 V, 125 °C | 73.19 dB | 78.38 dB | ✅ all 45 |
+| PSRR+ | ≥ 60 dB | SS, 1.08 V, 125 °C | 65.17 dB | 73.19 dB | ✅ all 45 |
+| PSRR− | ≥ 60 dB | SS, 1.08 V, 125 °C | 80.15 dB | 131.9 dB* | ✅ all 45 |
+
+**Observations**
+
+- All three pass in every corner.
+- PSRR+ has the least margin (5 dB at worst). It is lowest at **VDD = 1.08 V** in every process
+  and in all SF corners; 21 of 45 corners are below 70 dB, though all are above the 60 dB spec.
+- CMRR and PSRR− drop by ~4–20 dB at 125 °C in the slow-NMOS corners (SS, SF), where ro of the
+  tail/mirror NMOS falls.
+- \* PSRR− values above ~110 dB (e.g. 131.9 dB at NN, 1.32 V, 27 °C) are where two coupling
+  paths cancel at 10 Hz; they are numerical nulls, not a real improvement. With ideal matching
+  these are upper bounds; Monte Carlo mismatch will lower CMRR and PSRR.
+
+<details>
+<summary>All 45 tb_cmrr corners</summary>
+
+| Process | VDD (V) | T (°C) | CMRR (dB) | PSRR+ (dB) | PSRR− (dB) | CMRR ≥ 70, PSRR ≥ 60 |
+|---|---|---|---|---|---|---|
+| NN | 1.08 | -40 | 77.01 | 69.04 | 99.74 | ✅ |
+| NN | 1.08 | 27 | 77.66 | 68.99 | 105.00 | ✅ |
+| NN | 1.08 | 125 | 76.42 | 67.76 | 104.10 | ✅ |
+| NN | 1.2 | -40 | 76.45 | 70.46 | 102.90 | ✅ |
+| NN | 1.2 | 27 | 77.04 | 70.98 | 110.20 | ✅ |
+| NN | 1.2 | 125 | 76.14 | 70.89 | 102.10 | ✅ |
+| NN | 1.32 | -40 | 76.24 | 70.93 | 108.30 | ✅ |
+| NN | 1.32 | 27 | 76.89 | 71.48 | 131.90 | ✅ |
+| NN | 1.32 | 125 | 76.14 | 71.53 | 100.10 | ✅ |
+| SS | 1.08 | -40 | 78.31 | 68.77 | 111.20 | ✅ |
+| SS | 1.08 | 27 | 78.09 | 68.05 | 97.99 | ✅ |
+| SS | 1.08 | 125 | 73.76 | 65.17 | 80.15 | ✅ |
+| SS | 1.2 | -40 | 77.39 | 70.83 | 127.20 | ✅ |
+| SS | 1.2 | 27 | 77.19 | 71.16 | 97.46 | ✅ |
+| SS | 1.2 | 125 | 73.19 | 70.66 | 80.91 | ✅ |
+| SS | 1.32 | -40 | 77.13 | 71.40 | 112.00 | ✅ |
+| SS | 1.32 | 27 | 77.07 | 71.85 | 96.17 | ✅ |
+| SS | 1.32 | 125 | 73.33 | 71.73 | 81.11 | ✅ |
+| FF | 1.08 | -40 | 75.94 | 69.03 | 97.64 | ✅ |
+| FF | 1.08 | 27 | 76.67 | 69.36 | 99.27 | ✅ |
+| FF | 1.08 | 125 | 76.17 | 68.62 | 102.40 | ✅ |
+| FF | 1.2 | -40 | 75.54 | 70.16 | 100.10 | ✅ |
+| FF | 1.2 | 27 | 76.32 | 70.79 | 102.40 | ✅ |
+| FF | 1.2 | 125 | 75.96 | 70.77 | 105.60 | ✅ |
+| FF | 1.32 | -40 | 75.35 | 70.58 | 104.10 | ✅ |
+| FF | 1.32 | 27 | 76.21 | 71.19 | 106.40 | ✅ |
+| FF | 1.32 | 125 | 75.93 | 71.20 | 110.30 | ✅ |
+| SF | 1.08 | -40 | 78.38 | 68.11 | 117.40 | ✅ |
+| SF | 1.08 | 27 | 78.00 | 68.11 | 98.69 | ✅ |
+| SF | 1.08 | 125 | 73.51 | 66.87 | 81.24 | ✅ |
+| SF | 1.2 | -40 | 77.94 | 69.09 | 115.40 | ✅ |
+| SF | 1.2 | 27 | 77.72 | 69.40 | 97.17 | ✅ |
+| SF | 1.2 | 125 | 73.57 | 68.86 | 81.43 | ✅ |
+| SF | 1.32 | -40 | 77.70 | 69.46 | 106.40 | ✅ |
+| SF | 1.32 | 27 | 77.58 | 69.77 | 95.81 | ✅ |
+| SF | 1.32 | 125 | 73.64 | 69.29 | 81.51 | ✅ |
+| FS | 1.08 | -40 | 75.74 | 68.89 | 95.71 | ✅ |
+| FS | 1.08 | 27 | 76.98 | 68.29 | 97.76 | ✅ |
+| FS | 1.08 | 125 | 77.17 | 65.73 | 102.30 | ✅ |
+| FS | 1.2 | -40 | 74.63 | 71.47 | 96.99 | ✅ |
+| FS | 1.2 | 27 | 75.50 | 72.08 | 98.78 | ✅ |
+| FS | 1.2 | 125 | 75.33 | 72.00 | 102.40 | ✅ |
+| FS | 1.32 | -40 | 74.44 | 72.14 | 99.34 | ✅ |
+| FS | 1.32 | 27 | 75.37 | 72.88 | 101.30 | ✅ |
+| FS | 1.32 | 125 | 75.29 | 73.19 | 105.90 | ✅ |
+
+</details>
+
+Raw ADE XL export: [`results/pvt/tb_cmrr_pvt.csv`](results/pvt/tb_cmrr_pvt.csv).
+
+### 7.4 PVT summary
+
+| Testbench | Specs | Corners passing |
+|---|---|---|
+| tb_ol | gain, GBW, PM, saturation | 45 / 45 |
+| tb_fd | 10–90 % slew rate ≥ 10 V/µs | 28 / 45 (fails hot / slow-NMOS; GBW-limited) |
+| tb_cmrr | CMRR ≥ 70 dB, PSRR± ≥ 60 dB | 45 / 45 |
+
 ## 8. Known limitations
 
 - PSRR+ degrades at 20 dB/decade above ~2 kHz (Miller Cc feedthrough). Indirect (cascode)
@@ -420,7 +504,7 @@ Raw ADE XL export: [`results/pvt/tb_fd_pvt.csv`](results/pvt/tb_fd_pvt.csv).
 ## Next steps
 
 - [ ] Remove the stray `gpdk180` model include from all three testbenches and make VDD a design variable.
-- [ ] PVT corners on all three testbenches (tb_ol ✅, tb_fd ✅ run — SR fails 17 corners, tb_cmrr): process NN/SS/FF/SF/FS × temperature −40/27/125 °C × VDD 1.08/1.2/1.32 V.
+- [x] PVT corners on all three testbenches (tb_ol 45/45, tb_fd 28/45, tb_cmrr 45/45): process NN/SS/FF/SF/FS × temperature −40/27/125 °C × VDD 1.08/1.2/1.32 V.
 - [ ] Monte Carlo (mismatch, ~100–200 runs) on tb_ol (input offset = `VDC("/vout") - VCM`) and tb_cmrr (CMRR, PSRR).
 - [ ] Layout, DRC/LVS and post-layout simulation.
 
