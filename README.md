@@ -4,7 +4,7 @@ Design, hand calculation and simulation of a two-stage operational amplifier in 
 Cadence **gpdk090** (90 nm) process, using Virtuoso Schematic Editor and **ADE XL** with Spectre.
 
 **Status:** all specifications met at the nominal corner (TT, 27 °C, VDD = 1.2 V).
-PVT corners (see [section 7](#7-pvt-corners)): tb_ol passes all 45 corners; tb_fd slew rate misses 10 V/µs in 17 hot/slow corners; tb_cmrr passes all 45. Monte Carlo is next.
+PVT corners (see [section 7](#7-pvt-corners)): tb_ol passes all 45 corners; tb_fd true slew rate ≥ 11.2 V/µs in all 45 (the 10–90 % edge rate dips below 10 V/µs in 17 hot corners); tb_cmrr passes all 45. Monte Carlo is next.
 
 ---
 
@@ -336,6 +336,7 @@ Spectre found no DC solution in the FS/−40 °C/1.2 V corner).
 |---|---|---|---|---|---|
 | Rising SR | ≈ 10 V/µs | SS, 1.08 V, 125 °C | 6.27 V/µs | 12.55 V/µs | ❌ 17 of 45 corners below 10 V/µs (both edges) |
 | Falling SR | ≈ 10 V/µs | SS, 1.08 V, 125 °C | −7.73 V/µs | −11.63 V/µs | |
+| **True slew rate** `ymax(deriv(VT("/vout")))` | ≥ 10 V/µs | — | **11.22 V/µs** | 14.36 V/µs | ✅ all 45 |
 | Follower upper input (slope < 0.9) | — | FS, 1.08 V, 125 °C | 0.958 V | 1.289 V | ✅ ≥ ICMR top from tb_ol |
 
 **Observations**
@@ -347,9 +348,10 @@ Spectre found no DC solution in the FS/−40 °C/1.2 V corner).
   varies 2×, and it tracks GBW closely (SS/125 °C: GBW 7.9 MHz → 6.3 V/µs; FF/−40 °C:
   18.1 MHz → 12.5 V/µs). With a 0.35 V step, most of the 10–90 % edge is **linear
   (GBW-limited) settling, not slewing**, so this number is really a large-signal speed figure.
-- Fixes, in order of preference: raise gm1 (wider input pair or more tail current) to keep GBW
-  higher when hot; measure the true slew rate with `ymax(deriv(VT("/vout")))` alongside the
-  10–90 % figure; or relax the speed spec at 125 °C.
+- **Confirmed:** the peak output slope `ymax(deriv(VT("/vout")))`, the true slew rate, is
+  **11.22–14.36 V/µs across all 45 corners**, close to I5/Cc ≈ 14.5 V/µs. So the op-amp meets
+  the 10 V/µs slew-rate spec everywhere; what drops when hot is the 10–90 % edge speed, which
+  is set by GBW. If that edge speed matters, raise gm1 (wider input pair or more tail current).
 
 <details>
 <summary>All 45 tb_fd corners</summary>
@@ -487,7 +489,7 @@ Raw ADE XL export: [`results/pvt/tb_cmrr_pvt.csv`](results/pvt/tb_cmrr_pvt.csv).
 | Testbench | Specs | Corners passing |
 |---|---|---|
 | tb_ol | gain, GBW, PM, saturation | 45 / 45 |
-| tb_fd | 10–90 % slew rate ≥ 10 V/µs | 28 / 45 (fails hot / slow-NMOS; GBW-limited) |
+| tb_fd | true slew rate (peak dV/dt) ≥ 10 V/µs | 45 / 45 (10–90 % edge rate: 28 / 45, GBW-limited when hot) |
 | tb_cmrr | CMRR ≥ 70 dB, PSRR± ≥ 60 dB | 45 / 45 |
 
 ## 8. Known limitations
@@ -504,7 +506,7 @@ Raw ADE XL export: [`results/pvt/tb_cmrr_pvt.csv`](results/pvt/tb_cmrr_pvt.csv).
 ## Next steps
 
 - [ ] Remove the stray `gpdk180` model include from all three testbenches and make VDD a design variable.
-- [x] PVT corners on all three testbenches (tb_ol 45/45, tb_fd 28/45, tb_cmrr 45/45): process NN/SS/FF/SF/FS × temperature −40/27/125 °C × VDD 1.08/1.2/1.32 V.
+- [x] PVT corners on all three testbenches (tb_ol 45/45, tb_fd 45/45 true SR, tb_cmrr 45/45): process NN/SS/FF/SF/FS × temperature −40/27/125 °C × VDD 1.08/1.2/1.32 V.
 - [ ] Monte Carlo (mismatch, ~100–200 runs) on tb_ol (input offset = `VDC("/vout") - VCM`) and tb_cmrr (CMRR, PSRR).
 - [ ] Layout, DRC/LVS and post-layout simulation.
 
