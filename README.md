@@ -4,7 +4,7 @@ Design, hand calculation and simulation of a two-stage operational amplifier in 
 Cadence **gpdk090** (90 nm) process, using Virtuoso Schematic Editor and **ADE XL** with Spectre.
 
 **Status:** all specifications met at the nominal corner (TT, 27 °C, VDD = 1.2 V).
-PVT corners (see [section 7](#7-pvt-corners)): tb_ol passes all 45 corners; tb_fd true slew rate ≥ 11.2 V/µs in all 45 (the 10–90 % edge rate dips below 10 V/µs in 17 hot corners); tb_cmrr passes all 45. Monte Carlo (mismatch, [section 8](#8-monte-carlo-mismatch)): input offset σ = 6.4 mV; CMRR can drop to 65 dB.
+PVT corners (see [section 7](#7-pvt-corners)): tb_ol passes all 45 corners; tb_fd true slew rate ≥ 11.2 V/µs in all 45 (the 10–90 % edge rate dips below 10 V/µs in 17 hot corners); tb_cmrr passes all 45. Monte Carlo (mismatch, [section 8](#8-monte-carlo-mismatch)): input offset σ = 6.4 mV; CMRR can drop to 65 dB. Layout ([section 9](#9-layout-drc-and-lvs)) is DRC and LVS clean; post-layout simulation is next.
 
 ---
 
@@ -551,8 +551,45 @@ Mismatch barely moves speed (σ ≈ 2–3 %): the true slew rate is ≥ 12.85 V/
 
 Raw ADE XL exports: [`results/mc/`](results/mc).
 
-## 9. Known limitations
+## 9. Layout, DRC and LVS
 
+Drawn in Virtuoso Layout XL from the schematic and verified with Assura.
+
+| Check | Result |
+|---|---|
+| DRC | ✅ no errors |
+| LVS | ✅ schematic and layout match (0 net, device, pin and parameter mismatches) |
+| Size | ≈ 67 µm × 73 µm, dominated by the compensation capacitor |
+
+![Op-amp layout](images/layout/02_layout_full.png)
+
+**Schematic changes made for layout** (total W, L, R and C unchanged):
+
+- The ideal Cc became a gpdk090 `mimcap`: two 23.25 µm × 23.25 µm units in parallel, 1.1 pF.
+- The ideal Rz became a `ressnpoly` resistor: 5 series segments of 0.5 µm × 11 µm, 1.1 kΩ.
+- The transistors were split into fingers.
+
+The nominal, PVT and Monte Carlo results in this report were simulated **before** these changes,
+with ideal Cc and Rz and without layout parasitics. Post-layout simulation will cover both.
+
+**Problems found and fixed**
+
+| Check | Problem | Fix |
+|---|---|---|
+| DRC | Via cuts oversized and too close together (64 errors) | Standard cuts: 0.12 µm contact, 0.14 µm Via1/Via2 |
+| DRC | Metal3 closer than 2.5 µm (1 error) | Joined the two capacitor plates and rerouted Metal3 |
+| LVS | One NM0 source finger left floating, extracted as an extra transistor | Metal1 strap joining both source fingers to `net20` |
+
+LVS also reports 2 label-short notes, from the body and source being tied together inside the
+PDK transistor cells; this is intended for devices whose source is at vdd or vss.
+
+| DRC | LVS |
+|---|---|
+| ![DRC clean](images/layout/01_drc_clean.png) | ![LVS match](images/layout/03_lvs_match.png) |
+
+## 10. Known limitations
+
+- The input pair is placed side by side, not common-centroid, so process gradients can add offset.
 - PSRR+ degrades at 20 dB/decade above ~2 kHz (Miller Cc feedthrough). Indirect (cascode)
   compensation would improve it.
 - Input offset σ = 6.4 mV (±19 mV at 3σ) from the small 1.25 µm × 0.5 µm input pair.
@@ -569,7 +606,8 @@ Raw ADE XL exports: [`results/mc/`](results/mc).
 - [x] Remove the stray `gpdk180` model include from all three testbenches and make VDD a design variable.
 - [x] PVT corners on all three testbenches (tb_ol 45/45, tb_fd 45/45 true SR, tb_cmrr 45/45): process NN/SS/FF/SF/FS × temperature −40/27/125 °C × VDD 1.08/1.2/1.32 V.
 - [x] Monte Carlo (mismatch): tb_ol 200, tb_fd 50, tb_cmrr 200 samples.
-- [ ] Layout, DRC/LVS and post-layout simulation.
+- [x] Layout with clean DRC and LVS (Assura).
+- [ ] Parasitic extraction (RCX) and post-layout simulation.
 
 ---
 
@@ -587,7 +625,8 @@ Raw ADE XL exports: [`results/mc/`](results/mc).
     ├── 11–14            ADE XL result tables
     ├── pvt/             PVT corner plots
     ├── mc/              Monte Carlo histograms
+    ├── layout/          layout, DRC and LVS results
     └── history/         initial schematic and pre-fix results
 ```
 
-Tools: Cadence Virtuoso (Schematic Editor L, ADE XL, Spectre), gpdk090 generic PDK.
+Tools: Cadence Virtuoso (Schematic Editor, Layout XL, ADE XL, Spectre), Assura, gpdk090 generic PDK.
