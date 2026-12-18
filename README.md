@@ -3,7 +3,7 @@
 Design, hand calculation and simulation of a two-stage operational amplifier in the
 Cadence **gpdk090** (90 nm) process, using Virtuoso Schematic Editor and **ADE XL** with Spectre.
 
-**Status:** all specifications met at the nominal corner (TT, 27 °C, VDD = 1.2 V).
+**Status:** complete, from schematic to post-layout simulation. All specifications are met pre-layout at the nominal corner (TT, 27 °C, VDD = 1.2 V).
 PVT corners (see [section 7](#7-pvt-corners)): tb_ol passes all 45 corners; tb_fd true slew rate ≥ 11.2 V/µs in all 45 (the 10–90 % edge rate dips below 10 V/µs in 17 hot corners); tb_cmrr passes all 45. Monte Carlo (mismatch, [section 8](#8-monte-carlo-mismatch)): input offset σ = 6.4 mV; CMRR can drop to 65 dB. Layout ([section 9](#9-layout-drc-and-lvs)) is DRC and LVS clean. Post-layout ([section 10](#10-post-layout-simulation)): gain 67.4 dB, GBW 11.75 MHz, PM 71.6°; the 10–90 % edge rate is just under target at 9.8–10.0 V/µs.
 
 ---
@@ -641,18 +641,26 @@ Values: [`results/post_layout/post_layout_nominal.csv`](results/post_layout/post
 - With mismatch, CMRR can fall to ≈ 65 dB (below the 70 dB target) in some samples.
 - The 10–90 % edge rate of the buffer drops below 10 V/µs at hot / slow-NMOS corners because
   GBW falls; the true slew rate stays ≥ 11.2 V/µs.
-- Fix for the first three: a larger input pair (and mirror), e.g. 4× the area, which also
-  raises gm1 and GBW.
+- A larger input pair (and mirror), e.g. 4× the area, would reduce the offset and improve CMRR, and
+  also raises gm1 and GBW.
 - The three pre-layout testbench netlists were exported before the stray gpdk180 `stat` include was
   removed; it did not affect the gpdk090 devices.
 
 ## Next steps
 
-- [x] Remove the stray `gpdk180` model include from all three testbenches and make VDD a design variable.
-- [x] PVT corners on all three testbenches (tb_ol 45/45, tb_fd 45/45 true SR, tb_cmrr 45/45): process NN/SS/FF/SF/FS × temperature −40/27/125 °C × VDD 1.08/1.2/1.32 V.
-- [x] Monte Carlo (mismatch): tb_ol 200, tb_fd 50, tb_cmrr 200 samples.
-- [x] Layout with clean DRC and LVS (Assura).
-- [x] Parasitic extraction (RCX) and post-layout simulation at the nominal corner.
+**Done:** the full flow is complete: design, three testbenches, PVT corners (45 each), Monte Carlo,
+layout, DRC, LVS, parasitic extraction and nominal post-layout simulation.
+
+**Possible improvements** (not started):
+
+- [ ] Reduce Cc by about 8 % (to ≈ 1.0 pF) to offset the ~98 fF of extracted capacitance across it and
+      bring the post-layout 10–90 % edge rate back above 10 V/µs; then recheck phase margin.
+- [ ] Enlarge the input pair and mirror (about 4× the area) to lower the input offset and keep CMRR
+      above 70 dB with mismatch.
+- [ ] Redraw the input pair as a common-centroid layout with dummy devices.
+- [ ] Run PVT corners on the extracted view; so far they are pre-layout only.
+- [ ] Measure the falling-edge peak slew rate after layout.
+- [ ] Improve high-frequency PSRR+ with indirect (cascode) compensation.
 
 ---
 
