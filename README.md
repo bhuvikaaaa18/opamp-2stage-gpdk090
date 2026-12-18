@@ -4,7 +4,7 @@ Design, hand calculation and simulation of a two-stage operational amplifier in 
 Cadence **gpdk090** (90 nm) process, using Virtuoso Schematic Editor and **ADE XL** with Spectre.
 
 **Status:** all specifications met at the nominal corner (TT, 27 °C, VDD = 1.2 V).
-PVT corners and Monte Carlo are the next step (see [Next steps](#next-steps)).
+PVT corners: tb_ol done, all 45 corners pass (see [section 7](#7-pvt-corners)); tb_fd, tb_cmrr and Monte Carlo are in progress.
 
 ---
 
@@ -239,7 +239,94 @@ Lessons learned:
 
 ---
 
-## 7. Known limitations
+## 7. PVT corners
+
+45 corners per testbench: process **NN / SS / FF / SF / FS** (gpdk090 model sections)
+× temperature **−40 / 27 / 125 °C** × VDD **1.08 / 1.2 / 1.32 V** (±10 %). VCM = 0.8 V.
+
+### 7.1 tb_ol (open loop)
+
+| Spec | Requirement | Worst corner | Worst value | Best value | Result |
+|---|---|---|---|---|---|
+| DC gain | 60–75 dB | FS, 1.08 V, 125 °C | 63.56 dB | 68.40 dB | ✅ all 45 |
+| GBW | 1–60 MHz | SS, 1.08 V, 125 °C | 7.86 MHz | 18.13 MHz | ✅ all 45 |
+| Phase margin | ≥ 60° | FS, 1.32 V, 125 °C | 64.06° | 76.15° | ✅ all 45 |
+| Saturation | all devices region = 2 | — | — | — | ✅ all 45 |
+| Tail current I(NM3) | — | SS/SF, 125 °C | 15.94 µA | 16.38 µA | ±1.4 % |
+
+**Observations**
+
+- Every corner meets the specification.
+- GBW falls with temperature (mobility ↓ → gm of the NMOS input pair ↓: gm(NM0) drops from
+  ≈ 98 µA/V at NN/27 °C to ≈ 61 µA/V at SS/125 °C). It stays above the 1 MHz spec, but
+  drops below the 10 MHz nominal design target in the 7 hot corners with slow NMOS
+  (SS, SF, and NN at 1.08 V). Raising the tail current or the input-pair W/L would add margin.
+- Phase margin is lowest at **FS** (fast NMOS, slow PMOS: higher GBW with a lower second pole
+  set by gm(PM2)) and highest at **SF**.
+- Bias currents are almost supply- and temperature-independent (ideal `idc` reference), so the
+  spread comes from the process and temperature, not from VDD.
+- Slew rate and ICMR are not covered by this sweep (VCM fixed at 0.8 V); they come with tb_fd.
+
+![tb_ol PVT outputs vs temperature](images/pvt/tb_ol_pvt_vs_temperature.png)
+
+<details>
+<summary>All 45 tb_ol corners</summary>
+
+| Process | VDD (V) | T (°C) | Gain (dB) | GBW (MHz) | PM (°) | I(NM3) (µA) | I(PM2) (µA) | Vout DC (mV) | GBW ≥ 10 MHz margin |
+|---|---|---|---|---|---|---|---|---|---|
+| NN | 1.08 | -40 | 65.94 | 15.49 | 70.98 | 16.18 | 105.6 | 800.0 | ✅ |
+| NN | 1.08 | 27 | 66.16 | 12.50 | 70.55 | 16.13 | 104.7 | 800.0 | ✅ |
+| NN | 1.08 | 125 | 65.12 | 9.95 | 70.94 | 16.09 | 103.8 | 800.0 | ❌ |
+| NN | 1.2 | -40 | 66.79 | 15.60 | 70.94 | 16.19 | 105.6 | 800.0 | ✅ |
+| NN | 1.2 | 27 | 67.40 | 12.59 | 70.44 | 16.13 | 104.5 | 800.0 | ✅ |
+| NN | 1.2 | 125 | 67.26 | 10.05 | 70.80 | 16.09 | 103.8 | 800.0 | ✅ |
+| NN | 1.32 | -40 | 67.09 | 15.68 | 70.93 | 16.19 | 105.6 | 800.0 | ✅ |
+| NN | 1.32 | 27 | 67.75 | 12.66 | 70.42 | 16.13 | 104.5 | 800.0 | ✅ |
+| NN | 1.32 | 125 | 67.71 | 10.11 | 70.77 | 16.09 | 103.8 | 800.1 | ✅ |
+| SS | 1.08 | -40 | 66.22 | 12.71 | 70.68 | 16.02 | 104.1 | 800.0 | ✅ |
+| SS | 1.08 | 27 | 65.89 | 10.12 | 70.62 | 15.99 | 103.3 | 800.0 | ✅ |
+| SS | 1.08 | 125 | 63.63 | 7.86 | 71.35 | 15.94 | 102.8 | 800.0 | ❌ |
+| SS | 1.2 | -40 | 67.47 | 12.83 | 70.62 | 16.02 | 104.1 | 800.0 | ✅ |
+| SS | 1.2 | 27 | 67.92 | 10.23 | 70.51 | 15.99 | 103.3 | 800.0 | ✅ |
+| SS | 1.2 | 125 | 67.49 | 7.98 | 71.11 | 15.95 | 102.9 | 800.0 | ❌ |
+| SS | 1.32 | -40 | 67.83 | 12.90 | 70.59 | 16.03 | 104.0 | 800.0 | ✅ |
+| SS | 1.32 | 27 | 68.40 | 10.29 | 70.47 | 16.00 | 103.3 | 800.0 | ✅ |
+| SS | 1.32 | 125 | 68.25 | 8.03 | 71.05 | 15.95 | 102.8 | 800.0 | ❌ |
+| FF | 1.08 | -40 | 65.57 | 17.89 | 70.96 | 16.38 | 107.3 | 800.0 | ✅ |
+| FF | 1.08 | 27 | 66.05 | 14.68 | 70.26 | 16.29 | 105.8 | 800.0 | ✅ |
+| FF | 1.08 | 125 | 65.45 | 11.88 | 70.58 | 16.23 | 105.1 | 800.0 | ✅ |
+| FF | 1.2 | -40 | 66.24 | 18.03 | 70.93 | 16.38 | 107.3 | 800.0 | ✅ |
+| FF | 1.2 | 27 | 66.95 | 14.80 | 70.21 | 16.29 | 105.8 | 800.0 | ✅ |
+| FF | 1.2 | 125 | 66.86 | 11.98 | 70.47 | 16.23 | 104.9 | 800.0 | ✅ |
+| FF | 1.32 | -40 | 66.50 | 18.13 | 70.93 | 16.38 | 107.3 | 800.0 | ✅ |
+| FF | 1.32 | 27 | 67.22 | 14.87 | 70.19 | 16.29 | 105.8 | 800.0 | ✅ |
+| FF | 1.32 | 125 | 67.16 | 12.04 | 70.44 | 16.23 | 104.9 | 800.1 | ✅ |
+| SF | 1.08 | -40 | 65.76 | 13.10 | 75.36 | 16.02 | 104.0 | 800.0 | ✅ |
+| SF | 1.08 | 27 | 65.89 | 10.44 | 75.34 | 15.99 | 103.3 | 800.0 | ✅ |
+| SF | 1.08 | 125 | 64.76 | 8.13 | 76.15 | 15.94 | 102.8 | 800.0 | ❌ |
+| SF | 1.2 | -40 | 66.44 | 13.19 | 75.35 | 16.02 | 104.0 | 800.0 | ✅ |
+| SF | 1.2 | 27 | 66.84 | 10.51 | 75.30 | 15.99 | 103.3 | 800.0 | ✅ |
+| SF | 1.2 | 125 | 66.28 | 8.20 | 76.09 | 15.94 | 102.8 | 800.1 | ❌ |
+| SF | 1.32 | -40 | 66.71 | 13.26 | 75.35 | 16.02 | 104.0 | 800.1 | ✅ |
+| SF | 1.32 | 27 | 67.12 | 10.56 | 75.29 | 15.99 | 103.3 | 800.1 | ✅ |
+| SF | 1.32 | 125 | 66.61 | 8.24 | 76.07 | 15.94 | 102.8 | 800.1 | ❌ |
+| FS | 1.08 | -40 | 65.37 | 17.16 | 65.32 | 16.38 | 107.3 | 799.9 | ✅ |
+| FS | 1.08 | 27 | 65.36 | 14.00 | 64.48 | 16.29 | 105.9 | 799.9 | ✅ |
+| FS | 1.08 | 125 | 63.56 | 11.25 | 64.46 | 16.23 | 104.9 | 799.9 | ✅ |
+| FS | 1.2 | -40 | 66.62 | 17.31 | 65.22 | 16.38 | 107.3 | 800.0 | ✅ |
+| FS | 1.2 | 27 | 67.36 | 14.14 | 64.29 | 16.29 | 105.8 | 800.0 | ✅ |
+| FS | 1.2 | 125 | 67.32 | 11.45 | 64.14 | 16.23 | 105.0 | 800.0 | ✅ |
+| FS | 1.32 | -40 | 66.98 | 17.40 | 65.19 | 16.38 | 107.3 | 800.0 | ✅ |
+| FS | 1.32 | 27 | 67.83 | 14.23 | 64.24 | 16.29 | 105.8 | 800.0 | ✅ |
+| FS | 1.32 | 125 | 68.04 | 11.53 | 64.06 | 16.23 | 104.9 | 800.0 | ✅ |
+
+All 6 region outputs = 2 (saturation) in every corner: yes.
+
+</details>
+
+Raw ADE XL export: [`results/pvt/tb_ol_pvt.csv`](results/pvt/tb_ol_pvt.csv).
+
+## 8. Known limitations
 
 - PSRR+ degrades at 20 dB/decade above ~2 kHz (Miller Cc feedthrough). Indirect (cascode)
   compensation would improve it.
@@ -253,7 +340,7 @@ Lessons learned:
 ## Next steps
 
 - [ ] Remove the stray `gpdk180` model include from all three testbenches and make VDD a design variable.
-- [ ] PVT corners on all three testbenches: process NN/SS/FF/SF/FS × temperature −40/27/125 °C × VDD 1.08/1.2/1.32 V.
+- [ ] PVT corners on all three testbenches (tb_ol ✅, tb_fd, tb_cmrr): process NN/SS/FF/SF/FS × temperature −40/27/125 °C × VDD 1.08/1.2/1.32 V.
 - [ ] Monte Carlo (mismatch, ~100–200 runs) on tb_ol (input offset = `VDC("/vout") - VCM`) and tb_cmrr (CMRR, PSRR).
 - [ ] Layout, DRC/LVS and post-layout simulation.
 
@@ -265,10 +352,12 @@ Lessons learned:
 .
 ├── README.md            this report
 ├── netlists/            auCdl netlist of the op-amp + Spectre netlists of the 3 testbenches
+├── results/pvt/         ADE XL corner exports (CSV)
 └── images/
     ├── 01–04            schematics (op-amp, tb_ol, tb_fd, tb_cmrr)
     ├── 05–10            waveforms (Bode, transient/DC, slew rate, CMRR, PSRR+, PSRR−)
     ├── 11–14            ADE XL result tables
+    ├── pvt/             PVT corner plots
     └── history/         initial schematic and pre-fix results
 ```
 
