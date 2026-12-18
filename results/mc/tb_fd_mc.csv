@@ -1,0 +1,18 @@
+Test,Name,Yield,Min,Target,Max,Mean,Sigma,Sigma to Target,Cpk
+Parameters: Yield Estimate: 100 %(50 passed/50 pts)     Confidence Level: <not set>,,,,,,,,,
+opamp_2_stage:opamp_2_stage_tb_fd:1,,,,,,,,,
+,"(VS(""/vout"") - VS(""/vip""))(summary)",100,0,,0,0,0,,
+,"(VS(""/vout"") - VS(""/vip""))",0,0,info,0,0,0,,
+,"VS(""/vip"")(summary)",100,0,,0,0,0,,
+,"VS(""/vip"")",0,0,info,0,0,0,,
+,"VS(""/vout"")(summary)",100,0,,0,0,0,,
+,"VS(""/vout"")",0,0,info,0,0,0,,
+,"cross(deriv(VS(""/vout"")) 0.9 1 ""falling"")(summary)",100,1.129,,1.151,1.14,4.991e-3,,
+,"cross(deriv(VS(""/vout"")) 0.9 1 ""falling"")",100,1.129,info,1.151,1.14,4.991e-3,,
+,"slewRate(VT(""/vout"") 0.65 nil 1.0 nil 10 90 nil)(summary)",100,9.882e6,,11.29e6,10.76e6,295.6e3,,
+,"slewRate(VT(""/vout"") 0.65 nil 1.0 nil 10 90 nil)",100,9.882e6,info,11.29e6,10.76e6,295.6e3,,
+,"slewRate(VT(""/vout"") 1.0 nil 0.65 nil 10 90 nil)(summary)",100,-11.19e6,,-9.821e6,-10.5e6,277.7e3,,
+,"slewRate(VT(""/vout"") 1.0 nil 0.65 nil 10 90 nil)",100,-11.19e6,info,-9.821e6,-10.5e6,277.7e3,,
+,"ymax(deriv(VT(""/vout"")))(summary)",100,12.85e6,,14.22e6,13.47e6,258e3,,
+,"ymax(deriv(VT(""/vout"")))",100,12.85e6,info,14.22e6,13.47e6,258e3,,
+

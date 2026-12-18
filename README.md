@@ -4,7 +4,7 @@ Design, hand calculation and simulation of a two-stage operational amplifier in 
 Cadence **gpdk090** (90 nm) process, using Virtuoso Schematic Editor and **ADE XL** with Spectre.
 
 **Status:** all specifications met at the nominal corner (TT, 27 °C, VDD = 1.2 V).
-PVT corners (see [section 7](#7-pvt-corners)): tb_ol passes all 45 corners; tb_fd true slew rate ≥ 11.2 V/µs in all 45 (the 10–90 % edge rate dips below 10 V/µs in 17 hot corners); tb_cmrr passes all 45. Monte Carlo is next.
+PVT corners (see [section 7](#7-pvt-corners)): tb_ol passes all 45 corners; tb_fd true slew rate ≥ 11.2 V/µs in all 45 (the 10–90 % edge rate dips below 10 V/µs in 17 hot corners); tb_cmrr passes all 45. Monte Carlo (mismatch, [section 8](#8-monte-carlo-mismatch)): input offset σ = 6.4 mV; CMRR can drop to 65 dB.
 
 ---
 
@@ -492,22 +492,83 @@ Raw ADE XL export: [`results/pvt/tb_cmrr_pvt.csv`](results/pvt/tb_cmrr_pvt.csv).
 | tb_fd | true slew rate (peak dV/dt) ≥ 10 V/µs | 45 / 45 (10–90 % edge rate: 28 / 45, GBW-limited when hot) |
 | tb_cmrr | CMRR ≥ 70 dB, PSRR± ≥ 60 dB | 45 / 45 |
 
-## 8. Known limitations
+## 8. Monte Carlo (mismatch)
+
+gpdk090 ships its mismatch statistics inside the device model files (`statistics { mismatch {...} }`
+in `gpdk090_mos.scs`); there is no global-process block, so the runs use **mismatch only** at the
+nominal corner (NN, 27 °C, VDD = 1.2 V). The stray gpdk180 `stat` include was removed first.
+
+### 8.1 tb_ol — 200 samples
+
+| Output | Mean | σ | Min | Max |
+|---|---|---|---|---|
+| **Input offset** `VDC("/vout") - VAR("vcm")` | **0.06 mV** | **6.41 mV** | −19.8 mV | 15.8 mV |
+| DC gain | 67.40 dB | 0.10 dB | 67.16 dB | 67.71 dB |
+| GBW | 12.61 MHz | 0.23 MHz | 11.92 MHz | 13.32 MHz |
+| Phase margin | 70.45° | 0.33° | 69.71° | 71.47° |
+| Tail current I(NM3) | 16.15 µA | 0.38 µA | 15.29 µA | 17.17 µA |
+| I(PM2) | 104.6 µA | 1.86 µA | 100.3 µA | 110.1 µA |
+| All devices in saturation | yes in all 200 | | | |
+
+All 200 samples meet gain, GBW and PM; every device stays in saturation.
+
+**Offset.** σ(Vos) = 6.4 mV (±19 mV at 3σ) is set by the small input pair: NM0/NM1 are
+1.25 µm × 0.5 µm = 0.63 µm². Pelgrom, σ(ΔVth) ≈ A_VT/√(W·L) with A_VT ≈ 3.5 mV·µm, gives
+≈ 4.4 mV per device and ≈ 6 mV for the pair, matching the simulation. Quadrupling the input-pair
+area would halve σ(Vos) and also raise gm1 (helping GBW at hot corners).
+
+![tb_ol Monte Carlo histograms](images/mc/tb_ol_mc_histograms.png)
+
+### 8.2 tb_fd — 50 samples
+
+| Output | Mean | σ | Min | Max |
+|---|---|---|---|---|
+| **True slew rate** `ymax(deriv(VT("/vout")))` | **13.47 V/µs** | 0.26 V/µs | 12.85 V/µs | 14.22 V/µs |
+| Rising 10–90 % edge rate | 10.76 V/µs | 0.30 V/µs | 9.88 V/µs | 11.29 V/µs |
+| Falling 10–90 % edge rate | −10.50 V/µs | 0.28 V/µs | −11.19 V/µs | −9.82 V/µs |
+| Follower upper input | 1.140 V | 5.0 mV | 1.129 V | 1.151 V |
+
+Mismatch barely moves speed (σ ≈ 2–3 %): the true slew rate is ≥ 12.85 V/µs in every sample.
+
+![tb_fd Monte Carlo histograms](images/mc/tb_fd_mc_histograms.png)
+
+### 8.3 tb_cmrr — 200 samples
+
+| Output | Spec | Mean | Median | σ | Min | Max |
+|---|---|---|---|---|---|---|
+| CMRR | ≥ 70 dB | 78.87 dB | 77.00 dB | 8.68 dB | **65.19 dB** | 118.5 dB |
+| PSRR+ | ≥ 60 dB | 71.82 dB | 70.96 dB | 4.75 dB | 64.99 dB | 101 dB |
+| PSRR− | ≥ 60 dB | 87.16 dB | 84.47 dB | 10.37 dB | 68.47 dB | 123.6 dB |
+
+- **CMRR falls below 70 dB in some samples** (minimum 65.2 dB). With perfect matching CMRR was
+  77 dB; mismatch in the input pair and the PMOS mirror converts common-mode to differential
+  signal. The distribution is skewed (mean > median, long upper tail from near-cancellations),
+  so mean − 3σ is not meaningful here; the minimum is the useful number. Larger input-pair and
+  mirror devices would tighten it.
+- PSRR+ and PSRR− stay above 60 dB in every sample.
+- ADE XL reported 4 output-evaluation errors (CMRR yield 99 %); the Spectre logs contain no
+  errors, and those samples are left out of the statistics.
+
+Raw ADE XL exports: [`results/mc/`](results/mc).
+
+## 9. Known limitations
 
 - PSRR+ degrades at 20 dB/decade above ~2 kHz (Miller Cc feedthrough). Indirect (cascode)
   compensation would improve it.
-- Slew rate (≈ 10.5 V/µs) and the ICMR upper edge (≈ 1.01 V) have little margin and are the
-  most likely to fail at the slow corner / low supply.
-- CMRR and PSRR values are with ideal matching; mismatch will lower them.
-- The testbenches also include a stray `gpdk180 ... section=stat` model file. It does not
-  affect the gpdk090 devices, but it must be removed (and the gpdk090 statistical models
-  used instead) before running Monte Carlo.
+- Input offset σ = 6.4 mV (±19 mV at 3σ) from the small 1.25 µm × 0.5 µm input pair.
+- With mismatch, CMRR can fall to ≈ 65 dB (below the 70 dB target) in some samples.
+- The 10–90 % edge rate of the buffer drops below 10 V/µs at hot / slow-NMOS corners because
+  GBW falls; the true slew rate stays ≥ 11.2 V/µs.
+- Fix for the first three: a larger input pair (and mirror), e.g. 4× the area, which also
+  raises gm1 and GBW.
+- The netlists in `netlists/` were exported before the stray gpdk180 `stat` include was
+  removed; it did not affect the gpdk090 devices.
 
 ## Next steps
 
-- [ ] Remove the stray `gpdk180` model include from all three testbenches and make VDD a design variable.
+- [x] Remove the stray `gpdk180` model include from all three testbenches and make VDD a design variable.
 - [x] PVT corners on all three testbenches (tb_ol 45/45, tb_fd 45/45 true SR, tb_cmrr 45/45): process NN/SS/FF/SF/FS × temperature −40/27/125 °C × VDD 1.08/1.2/1.32 V.
-- [ ] Monte Carlo (mismatch, ~100–200 runs) on tb_ol (input offset = `VDC("/vout") - VCM`) and tb_cmrr (CMRR, PSRR).
+- [x] Monte Carlo (mismatch): tb_ol 200, tb_fd 50, tb_cmrr 200 samples.
 - [ ] Layout, DRC/LVS and post-layout simulation.
 
 ---
@@ -519,11 +580,13 @@ Raw ADE XL export: [`results/pvt/tb_cmrr_pvt.csv`](results/pvt/tb_cmrr_pvt.csv).
 ├── README.md            this report
 ├── netlists/            auCdl netlist of the op-amp + Spectre netlists of the 3 testbenches
 ├── results/pvt/         ADE XL corner exports (CSV)
+├── results/mc/          ADE XL Monte Carlo summaries (CSV)
 └── images/
     ├── 01–04            schematics (op-amp, tb_ol, tb_fd, tb_cmrr)
     ├── 05–10            waveforms (Bode, transient/DC, slew rate, CMRR, PSRR+, PSRR−)
     ├── 11–14            ADE XL result tables
     ├── pvt/             PVT corner plots
+    ├── mc/              Monte Carlo histograms
     └── history/         initial schematic and pre-fix results
 ```
 

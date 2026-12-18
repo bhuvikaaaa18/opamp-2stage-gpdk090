@@ -1,0 +1,5 @@
+Test,Output,Min,Max,Mean,Median,Stddev,Spec,Pass/Fail
+opamp_2_stage:opamp_2_stage_tb_cmrr:1,"value((- dB20(VF(""/vout""))) 10)",65.19,118.5,78.87,77,8.684,,
+opamp_2_stage:opamp_2_stage_tb_cmrr:2,"value((- dB20(VF(""/vout""))) 10)",64.99,101,71.82,70.96,4.745,,
+opamp_2_stage:opamp_2_stage_tb_cmrr:3,"value((- dB20(VF(""/vout""))) 10)",68.47,123.6,87.16,84.47,10.37,,
+
