@@ -4,7 +4,7 @@ Design, hand calculation and simulation of a two-stage operational amplifier in 
 Cadence **gpdk090** (90 nm) process, using Virtuoso Schematic Editor and **ADE XL** with Spectre.
 
 **Status:** all specifications met at the nominal corner (TT, 27 °C, VDD = 1.2 V).
-PVT corners: tb_ol done, all 45 corners pass (see [section 7](#7-pvt-corners)); tb_fd, tb_cmrr and Monte Carlo are in progress.
+PVT corners (see [section 7](#7-pvt-corners)): tb_ol passes all 45 corners; tb_fd slew rate misses 10 V/µs in 17 hot/slow corners. tb_cmrr and Monte Carlo are in progress.
 
 ---
 
@@ -326,6 +326,86 @@ All 6 region outputs = 2 (saturation) in every corner: yes.
 
 Raw ADE XL export: [`results/pvt/tb_ol_pvt.csv`](results/pvt/tb_ol_pvt.csv).
 
+### 7.2 tb_fd (unity-gain buffer: slew rate)
+
+Same 45 corners. Step 0.65 V → 1.0 V on the input, slew rate measured 10 %–90 % on `vout`.
+The DC follower sweep starts at 0.1 V (at VCM = 0 the NMOS input pair is fully off and
+Spectre found no DC solution in the FS/−40 °C/1.2 V corner).
+
+| Spec | Requirement | Worst corner | Worst value | Best value | Result |
+|---|---|---|---|---|---|
+| Rising SR | ≈ 10 V/µs | SS, 1.08 V, 125 °C | 6.27 V/µs | 12.55 V/µs | ❌ 17 of 45 corners below 10 V/µs (both edges) |
+| Falling SR | ≈ 10 V/µs | SS, 1.08 V, 125 °C | −7.73 V/µs | −11.63 V/µs | |
+| Follower upper input (slope < 0.9) | — | FS, 1.08 V, 125 °C | 0.958 V | 1.289 V | ✅ ≥ ICMR top from tb_ol |
+
+**Observations**
+
+- **28 of 45 corners meet 10 V/µs; 17 fail.** All failures are hot (125 °C) or slow-NMOS
+  (SS/SF) corners; the worst is SS, 1.08 V, 125 °C at 6.3 / −7.7 V/µs.
+- The tail current is nearly constant across corners (15.9–16.4 µA from tb_ol), so the true
+  slew limit I5/Cc ≈ 16 µA / 1.1 pF ≈ 14.5 V/µs barely changes. Yet the measured value
+  varies 2×, and it tracks GBW closely (SS/125 °C: GBW 7.9 MHz → 6.3 V/µs; FF/−40 °C:
+  18.1 MHz → 12.5 V/µs). With a 0.35 V step, most of the 10–90 % edge is **linear
+  (GBW-limited) settling, not slewing**, so this number is really a large-signal speed figure.
+- Fixes, in order of preference: raise gm1 (wider input pair or more tail current) to keep GBW
+  higher when hot; measure the true slew rate with `ymax(deriv(VT("/vout")))` alongside the
+  10–90 % figure; or relax the speed spec at 125 °C.
+
+<details>
+<summary>All 45 tb_fd corners</summary>
+
+| Process | VDD (V) | T (°C) | SR rise (V/µs) | SR fall (V/µs) | Follower upper input (V) | \|SR\| ≥ 10 V/µs |
+|---|---|---|---|---|---|---|
+| NN | 1.08 | -40 | 11.48 | -11.08 | 1.030 | ✅ |
+| NN | 1.08 | 27 | 10.28 | -10.31 | 1.016 | ✅ |
+| NN | 1.08 | 125 | 8.53 | -9.09 | 0.999 | ❌ |
+| NN | 1.2 | -40 | 11.77 | -11.20 | 1.152 | ✅ |
+| NN | 1.2 | 27 | 10.82 | -10.52 | 1.140 | ✅ |
+| NN | 1.2 | 125 | 9.60 | -9.52 | 1.122 | ❌ |
+| NN | 1.32 | -40 | 11.83 | -11.22 | 1.273 | ✅ |
+| NN | 1.32 | 27 | 10.87 | -10.54 | 1.262 | ✅ |
+| NN | 1.32 | 125 | 9.68 | -9.55 | 1.245 | ❌ |
+| SS | 1.08 | -40 | 10.37 | -10.41 | 1.014 | ✅ |
+| SS | 1.08 | 27 | 8.77 | -9.36 | 0.997 | ❌ |
+| SS | 1.08 | 125 | 6.27 | -7.73 | 0.973 | ❌ |
+| SS | 1.2 | -40 | 10.93 | -10.65 | 1.137 | ✅ |
+| SS | 1.2 | 27 | 9.75 | -9.73 | 1.121 | ❌ |
+| SS | 1.2 | 125 | 8.31 | -8.47 | 1.097 | ❌ |
+| SS | 1.32 | -40 | 10.98 | -10.67 | 1.260 | ✅ |
+| SS | 1.32 | 27 | 9.86 | -9.76 | 1.243 | ❌ |
+| SS | 1.32 | 125 | 8.44 | -8.52 | 1.221 | ❌ |
+| FF | 1.08 | -40 | 12.21 | -11.50 | 1.038 | ✅ |
+| FF | 1.08 | 27 | 11.24 | -10.88 | 1.028 | ✅ |
+| FF | 1.08 | 125 | 9.88 | -9.88 | 1.014 | ❌ |
+| FF | 1.2 | -40 | 12.42 | -11.62 | 1.161 | ✅ |
+| FF | 1.2 | 27 | 11.59 | -11.02 | 1.151 | ✅ |
+| FF | 1.2 | 125 | 10.50 | -10.12 | 1.138 | ✅ |
+| FF | 1.32 | -40 | 12.48 | -11.63 | 1.282 | ✅ |
+| FF | 1.32 | 27 | 11.62 | -11.05 | 1.273 | ✅ |
+| FF | 1.32 | 125 | 10.56 | -10.14 | 1.261 | ✅ |
+| SF | 1.08 | -40 | 10.37 | -10.53 | 1.046 | ✅ |
+| SF | 1.08 | 27 | 9.05 | -9.53 | 1.037 | ❌ |
+| SF | 1.08 | 125 | 7.30 | -8.00 | 1.022 | ❌ |
+| SF | 1.2 | -40 | 10.59 | -10.63 | 1.168 | ✅ |
+| SF | 1.2 | 27 | 9.38 | -9.72 | 1.159 | ❌ |
+| SF | 1.2 | 125 | 7.86 | -8.24 | 1.144 | ❌ |
+| SF | 1.32 | -40 | 10.60 | -10.64 | 1.289 | ✅ |
+| SF | 1.32 | 27 | 9.43 | -9.73 | 1.280 | ❌ |
+| SF | 1.32 | 125 | 7.91 | -8.27 | 1.267 | ❌ |
+| FS | 1.08 | -40 | 11.79 | -11.25 | 0.997 | ✅ |
+| FS | 1.08 | 27 | 10.31 | -10.42 | 0.981 | ✅ |
+| FS | 1.08 | 125 | 7.95 | -9.13 | 0.958 | ❌ |
+| FS | 1.2 | -40 | 12.52 | -11.45 | 1.121 | ✅ |
+| FS | 1.2 | 27 | 11.75 | -10.85 | 1.104 | ✅ |
+| FS | 1.2 | 125 | 10.69 | -10.04 | 1.082 | ✅ |
+| FS | 1.32 | -40 | 12.55 | -11.49 | 1.244 | ✅ |
+| FS | 1.32 | 27 | 11.81 | -10.88 | 1.228 | ✅ |
+| FS | 1.32 | 125 | 10.84 | -10.08 | 1.207 | ✅ |
+
+</details>
+
+Raw ADE XL export: [`results/pvt/tb_fd_pvt.csv`](results/pvt/tb_fd_pvt.csv).
+
 ## 8. Known limitations
 
 - PSRR+ degrades at 20 dB/decade above ~2 kHz (Miller Cc feedthrough). Indirect (cascode)
@@ -340,7 +420,7 @@ Raw ADE XL export: [`results/pvt/tb_ol_pvt.csv`](results/pvt/tb_ol_pvt.csv).
 ## Next steps
 
 - [ ] Remove the stray `gpdk180` model include from all three testbenches and make VDD a design variable.
-- [ ] PVT corners on all three testbenches (tb_ol ✅, tb_fd, tb_cmrr): process NN/SS/FF/SF/FS × temperature −40/27/125 °C × VDD 1.08/1.2/1.32 V.
+- [ ] PVT corners on all three testbenches (tb_ol ✅, tb_fd ✅ run — SR fails 17 corners, tb_cmrr): process NN/SS/FF/SF/FS × temperature −40/27/125 °C × VDD 1.08/1.2/1.32 V.
 - [ ] Monte Carlo (mismatch, ~100–200 runs) on tb_ol (input offset = `VDC("/vout") - VCM`) and tb_cmrr (CMRR, PSRR).
 - [ ] Layout, DRC/LVS and post-layout simulation.
 
